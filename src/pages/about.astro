@@ -1,0 +1,120 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { recipes, indianRegions, festivals } from "../data/recipes";
+---
+<Layout title="About Us" description="About Recipes of India — why we built it, what makes it different, and who it's for.">
+
+  <!-- ─── Hero ─── -->
+  <section class="border-b border-[#ebebeb]">
+    <div class="container-shell max-w-[840px] py-20">
+      <p class="eyebrow">Our mission</p>
+      <h1 class="mt-4 text-[42px] font-semibold leading-[48px] tracking-[-0.05em] sm:text-[56px] sm:leading-[62px]">
+        Make Indian cooking feel<br class="hidden sm:block" /> achievable anywhere in the world.
+      </h1>
+      <div class="mt-8 space-y-5 text-base leading-7 text-[#4d4d4d]">
+        <p>
+          Indian food is one of the world's greatest cuisines — regional, diverse, centuries old, and deeply tied to seasons, occasions and family. But most recipe websites treat it as a footnote: a handful of Westernised curries, no Hindi names, no spice guidance, and no sense of which part of a 1.4-billion-person country a dish actually comes from.
+        </p>
+        <p>
+          Recipes of India was built to fix that. Every recipe is regionally placed, every spice level is calibrated, and every ingredient links to a glossary that explains what it is and what to substitute when you're cooking outside India. And unlike most food websites, we let you get to the recipe immediately — no life story, no ads, no sign-up required.
+        </p>
+        <p>
+          We're proud to cover {indianRegions.length} regional cuisines, {festivals.length} festival food traditions, and every major dietary category in India — vegetarian, vegan, Jain, and gluten-free. The cook mode and step timers are designed for the most common use case: a phone propped on a kitchen counter, hands covered in dough.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Stats ─── -->
+  <section class="border-b border-[#ebebeb] bg-white">
+    <div class="container-shell grid grid-cols-2 divide-x divide-[#ebebeb] py-6 text-center sm:grid-cols-4">
+      <div class="px-4 py-3"><strong class="text-3xl font-semibold">{recipes.length}+</strong><p class="mt-1 text-xs text-[#8f8f8f]">Authentic recipes</p></div>
+      <div class="px-4 py-3"><strong class="text-3xl font-semibold">{indianRegions.length}</strong><p class="mt-1 text-xs text-[#8f8f8f]">Indian regions</p></div>
+      <div class="px-4 py-3"><strong class="text-3xl font-semibold">{festivals.length}</strong><p class="mt-1 text-xs text-[#8f8f8f]">Festival hubs</p></div>
+      <div class="px-4 py-3"><strong class="text-3xl font-semibold">0</strong><p class="mt-1 text-xs text-[#8f8f8f]">Ads, ever</p></div>
+    </div>
+  </section>
+
+  <!-- ─── What makes us different ─── -->
+  <section class="container-shell max-w-[1024px] py-20">
+    <p class="eyebrow">What makes us different</p>
+    <h2 class="mt-3 text-[32px] font-semibold leading-10 tracking-[-0.04em]">Built for India-first cooking</h2>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {[
+        {
+          icon: "🌏",
+          title: "Regional accuracy",
+          desc: `We cover ${indianRegions.length} distinct Indian regional cuisines — each treated as a unique cooking tradition, not lumped under "Indian curry".`,
+        },
+        {
+          icon: "🌶",
+          title: "Spice guidance",
+          desc: "Every recipe has a 1–5 chilli spice rating so you always know what you're getting into before you start cooking.",
+        },
+        {
+          icon: "🟢",
+          title: "India's dietary diversity",
+          desc: "Vegetarian, vegan, Jain, gluten-free — India's dietary traditions are as varied as its regions, and we label every recipe precisely.",
+        },
+        {
+          icon: "🗣",
+          title: "Hindi names",
+          desc: "Every recipe shows its Hindi name so you can order correctly at a restaurant or ask for the right ingredient at an Indian grocery store.",
+        },
+        {
+          icon: "🧑‍🍳",
+          title: "Cook mode",
+          desc: "A full-screen, step-by-step cook mode with per-step timers and screen wake-lock — designed for the phone-on-the-counter use case.",
+        },
+        {
+          icon: "⚡",
+          title: "Zero ads, fast pages",
+          desc: "No trackers, no ad network, no paywalls. Static-first architecture — the site loads instantly and works on slow connections.",
+        },
+      ].map((f) => (
+        <div class="rounded-[12px] border border-[#ebebeb] bg-white p-6">
+          <span class="text-3xl">{f.icon}</span>
+          <h3 class="mt-4 font-semibold text-[#171717]">{f.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-[#4d4d4d]">{f.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─── Our commitment ─── -->
+  <section class="border-y border-[#ebebeb] bg-white py-20">
+    <div class="container-shell max-w-[840px]">
+      <p class="eyebrow">Our commitment</p>
+      <h2 class="mt-3 text-[32px] font-semibold leading-10 tracking-[-0.04em]">Free, forever</h2>
+      <p class="mt-5 text-base leading-7 text-[#4d4d4d]">
+        Recipes of India will always be free to use. No paywalls, no account required to access any recipe. We believe that cooking knowledge should be open and accessible — a recipe is not a subscription.
+      </p>
+      <p class="mt-4 text-base leading-7 text-[#4d4d4d]">
+        We are funded by nothing — this is a project built out of love for Indian food. We may add non-intrusive, clearly labelled sponsorships in future, but we will never sell your data, never run pop-up ads, and never hide a recipe behind a sign-up wall.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="container-shell max-w-[840px] py-20">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <a
+        href="/recipes"
+        class="group flex flex-col gap-3 rounded-[12px] border border-[#ebebeb] bg-white p-6 transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,.07)]"
+      >
+        <span class="text-2xl">🍽️</span>
+        <h3 class="font-semibold text-[#171717] group-hover:text-[#E8841A] transition-colors">Browse all recipes</h3>
+        <p class="text-sm text-[#4d4d4d]">Filter by region, diet, spice level and cooking time.</p>
+      </a>
+      <a
+        href="/contact"
+        class="group flex flex-col gap-3 rounded-[12px] border border-[#ebebeb] bg-white p-6 transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,.07)]"
+      >
+        <span class="text-2xl">✉️</span>
+        <h3 class="font-semibold text-[#171717] group-hover:text-[#E8841A] transition-colors">Get in touch</h3>
+        <p class="text-sm text-[#4d4d4d]">Found an error? Have a recipe to suggest? We'd love to hear from you.</p>
+      </a>
+    </div>
+  </section>
+
+</Layout>

@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { recipes } from "../data/recipes";
+
+const thaliSlots = [
+  { id: "dal", label: "Dal", course: "main" },
+  { id: "sabzi", label: "Sabzi", course: "side" },
+  { id: "bread", label: "Bread / Rice", course: "side" },
+  { id: "extra", label: "Extra", course: "snack" },
+];
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+---
+<Layout title="Weekly Thali Planner" description="Plan your week of Indian cooking — dal, sabzi, roti and rice, one thali at a time.">
+
+  <section class="border-b border-[#ebebeb] bg-white">
+    <div class="container-shell py-12">
+      <p class="eyebrow">Indian meal planning</p>
+      <h1 class="mt-3 text-[36px] font-semibold leading-[42px] tracking-[-0.045em]">Weekly Thali Planner</h1>
+      <p class="mt-3 max-w-xl text-sm leading-6 text-[#4d4d4d]">
+        Plan your week in the classic Indian thali format: a dal, a sabzi, a bread or rice, and an optional extra dish for each day. Click "Generate" to auto-fill from our recipe collection.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button id="generate-plan" class="button-primary" type="button">Generate thali plan</button>
+        <button id="clear-plan" class="button-secondary" type="button">Clear</button>
+        <button id="get-shopping" class="button-secondary" type="button">Get shopping list →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-shell py-10">
+    <div class="overflow-x-auto">
+      <div class="min-w-[800px] overflow-hidden rounded-[14px] border border-[#ebebeb]">
+        <!-- Header row -->
+        <div class="grid grid-cols-[120px_repeat(7,1fr)] bg-[#fafafa]">
+          <div class="border-b border-r border-[#ebebeb] p-3"></div>
+          {days.map((day) => (
+            <div class="border-b border-r border-[#ebebeb] p-3 text-center text-sm font-semibold last:border-r-0">{day}</div>
+          ))}
+        </div>
+        <!-- Body rows -->
+        {thaliSlots.map((slot) => (
+          <div class="grid grid-cols-[120px_repeat(7,1fr)]">
+            <div class="border-b border-r border-[#ebebeb] bg-[#fafafa] p-3">
+              <p class="text-xs font-semibold">{slot.label}</p>
+            </div>
+            {days.map((day) => (
+              <div
+                class="planner-cell border-b border-r border-[#ebebeb] bg-white p-2 text-xs last:border-r-0 hover:bg-[#FEF3E2] transition-colors cursor-pointer"
+                data-day={day}
+                data-slot={slot.id}
+                data-course={slot.course}
+              >
+                <span class="cell-content text-[#8f8f8f]">+</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ recipeData: recipes }}>
+    function getForCourse(course) {
+      const pool = recipeData.filter((r) => r.course === course || (course === "side" && (r.course === "side" || r.course === "main")));
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    document.querySelector("#generate-plan")?.addEventListener("click", () => {
+      document.querySelectorAll(".planner-cell").forEach((cell) => {
+        const course = cell.dataset.course;
+        const r = getForCourse(course);
+        if (!r) return;
+        const totalMin = r.prepMinutes + r.cookMinutes;
+        cell.querySelector(".cell-content").innerHTML =
+          `<strong class="block font-semibold text-[#171717] leading-tight">${r.title}</strong><span class="text-[#8f8f8f] mt-0.5 block">${totalMin} min</span>`;
+        cell.dataset.slug = r.slug;
+      });
+    });
+
+    document.querySelector("#clear-plan")?.addEventListener("click", () => {
+      document.querySelectorAll(".planner-cell").forEach((cell) => {
+        cell.querySelector(".cell-content").innerHTML = `<span class="text-[#8f8f8f]">+</span>`;
+        delete cell.dataset.slug;
+      });
+    });
+
+    document.querySelector("#get-shopping")?.addEventListener("click", () => {
+      const slugs = new Set(
+        Array.from(document.querySelectorAll(".planner-cell[data-slug]")).map((c) => c.dataset.slug)
+      );
+      const selectedRecipes = recipeData.filter((r) => slugs.has(r.slug));
+      const items = selectedRecipes.flatMap((r) =>
+        r.ingredients.map((i) => `${i.quantity} ${i.unit} ${i.name}`)
+      );
+      localStorage.setItem("shoppingList", JSON.stringify(items));
+      window.location.href = "/shopping-list";
+    });
+
+    // Click cell to open recipe
+    document.querySelectorAll(".planner-cell").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const slug = cell.dataset.slug;
+        if (slug) window.location.href = `/recipes/${slug}`;
+      });
+    });
+  </script>
+</Layout>

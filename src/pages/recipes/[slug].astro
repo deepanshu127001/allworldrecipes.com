@@ -1,0 +1,457 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RecipeCard from "../../components/RecipeCard.astro";
+import { recipes } from "../../data/recipes";
+
+export function getStaticPaths() {
+  return recipes.map((recipe) => ({ params: { slug: recipe.slug }, props: { recipe } }));
+}
+const { recipe } = Astro.props;
+const totalMinutes = recipe.prepMinutes + recipe.cookMinutes;
+const similar = recipes
+  .filter((r) => r.slug !== recipe.slug && (r.regionSlug === recipe.regionSlug || r.diet.some(d => recipe.diet.includes(d))))
+  .slice(0, 3);
+
+const dietConfig: Record<string, { label: string; cls: string }> = {
+  "veg":        { label: "Vegetarian",   cls: "badge badge-veg"   },
+  "vegan":      { label: "Vegan",        cls: "badge badge-vegan" },
+  "non-veg":    { label: "Non-Veg",      cls: "badge badge-nonveg"},
+  "jain":       { label: "Jain",         cls: "badge badge-jain"  },
+  "gluten-free":{ label: "Gluten-Free",  cls: "badge badge-gf"    },
+};
+
+// Steps are either Step objects or strings (backward compat)
+const steps = recipe.steps.map((s) => typeof s === "string" ? { instruction: s } : s);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  name: recipe.title,
+  description: recipe.description,
+  image: [recipe.image],
+  recipeCuisine: recipe.region,
+  recipeCategory: recipe.course,
+  prepTime: `PT${recipe.prepMinutes}M`,
+  cookTime: `PT${recipe.cookMinutes}M`,
+  totalTime: `PT${totalMinutes}M`,
+  recipeYield: `${recipe.servings} servings`,
+  recipeIngredient: recipe.ingredients.map((i) => `${i.quantity} ${i.unit} ${i.name}`),
+  recipeInstructions: steps.map((s, idx) => ({
+    "@type": "HowToStep",
+    position: idx + 1,
+    text: s.instruction,
+  })),
+  ...(recipe.rating ? {
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: recipe.rating.average,
+      reviewCount: recipe.rating.count,
+    }
+  } : {}),
+};
+
+const pageUrl = `https://recipesofindia.com/recipes/${recipe.slug}`;
+const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${recipe.title} — ${pageUrl}`)}`;
+---
+<Layout
+  title={recipe.title}
+  description={recipe.description}
+  ogImage={recipe.image}
+  recipeJsonLd={jsonLd}
+>
+  <article>
+
+    <!-- ─── Breadcrumb ─── -->
+    <div class="container-shell pt-6">
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs text-[#8f8f8f]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[#E8841A]">Home</a>
+        <span>/</span>
+        <a href="/recipes" class="hover:text-[#E8841A]">Recipes</a>
+        <span>/</span>
+        <a href={`/cuisines/${recipe.regionSlug}`} class="hover:text-[#E8841A]">{recipe.region}</a>
+        <span>/</span>
+        <span class="text-[#171717]">{recipe.title}</span>
+      </nav>
+    </div>
+
+    <!-- ─── Jump to recipe ─── -->
+    <div class="container-shell mt-3">
+      <a href="#recipe-card" class="text-xs underline underline-offset-4 text-[#8f8f8f] hover:text-[#E8841A]">Jump to recipe ↓</a>
+    </div>
+
+    <!-- ─── Title section ─── -->
+    <section class="container-shell mt-6 grid gap-8 lg:grid-cols-[1fr_.55fr]">
+      <div>
+        <p class="eyebrow">{recipe.region} · {recipe.course}</p>
+        {recipe.hindiName && (
+          <p class="mt-1 text-sm text-[#8f8f8f] font-mono">{recipe.hindiName}</p>
+        )}
+        <h1 class="mt-3 text-[42px] font-semibold leading-[46px] tracking-[-0.05em] sm:text-[52px] sm:leading-[56px]">
+          {recipe.title}
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg leading-7 text-[#4d4d4d]">{recipe.description}</p>
+
+        <!-- Diet badges -->
+        <div class="mt-5 flex flex-wrap gap-2">
+          {recipe.diet.map((d) => {
+            const cfg = dietConfig[d];
+            return cfg ? <span class={cfg.cls}>{cfg.label}</span> : null;
+          })}
+          {recipe.festivals?.map((f) => (
+            <span class="badge" style="border-color:#fde68a;background:#fffbeb;color:#92400e;">{f.charAt(0).toUpperCase() + f.slice(1)}</span>
+          ))}
+        </div>
+
+        <!-- Rating -->
+        {recipe.rating && (
+          <div class="mt-4 flex items-center gap-2 text-sm">
+            <span class="text-[#E8841A]">★★★★★</span>
+            <span class="font-semibold">{recipe.rating.average.toFixed(1)}</span>
+            <span class="text-[#8f8f8f]">({recipe.rating.count.toLocaleString()} reviews)</span>
+          </div>
+        )}
+      </div>
+
+      <!-- Quick stats grid -->
+      <div id="recipe-card" class="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-[#ebebeb] bg-[#ebebeb] sm:grid-cols-4 lg:grid-cols-2">
+        <div class="bg-white p-4">
+          <p class="text-xs text-[#8f8f8f]">Prep</p>
+          <p class="mt-1 font-semibold">{recipe.prepMinutes} min</p>
+        </div>
+        <div class="bg-white p-4">
+          <p class="text-xs text-[#8f8f8f]">Cook</p>
+          <p class="mt-1 font-semibold">{recipe.cookMinutes} min</p>
+        </div>
+        <div class="bg-white p-4">
+          <p class="text-xs text-[#8f8f8f]">Servings</p>
+          <p class="mt-1 font-semibold" id="servings-value">{recipe.servings}</p>
+        </div>
+        <div class="bg-white p-4">
+          <p class="text-xs text-[#8f8f8f]">Difficulty</p>
+          <p class="mt-1 font-semibold">{recipe.difficulty}</p>
+        </div>
+        <div class="col-span-2 bg-white p-4 sm:col-span-4 lg:col-span-2">
+          <p class="text-xs text-[#8f8f8f]">Spice level</p>
+          <div class="mt-1 flex items-center gap-0.5" aria-label={`Spice level ${recipe.spiceLevel} of 5`}>
+            {Array.from({ length: 5 }, (_, i) => (
+              <span class:list={["text-base", i < recipe.spiceLevel ? "chilli-filled" : "chilli-empty"]}>🌶</span>
+            ))}
+            <span class="ml-1.5 text-xs text-[#8f8f8f]">
+              {["", "Very mild", "Mild", "Medium", "Hot", "Very hot"][recipe.spiceLevel]}
+            </span>
+          </div>
+        </div>
+        {recipe.equipment && recipe.equipment.length > 0 && (
+          <div class="col-span-2 bg-white p-4 sm:col-span-4 lg:col-span-2">
+            <p class="text-xs text-[#8f8f8f]">Equipment</p>
+            <p class="mt-1 text-sm">{recipe.equipment.join(", ")}</p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- ─── Hero image ─── -->
+    <section class="container-shell mt-8">
+      <img
+        class="h-[300px] w-full rounded-[16px] object-cover sm:h-[500px]"
+        src={recipe.image}
+        alt={recipe.title}
+      />
+    </section>
+
+    <!-- ─── Share + actions bar ─── -->
+    <section class="container-shell mt-6 flex flex-wrap items-center gap-3">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="button-secondary min-h-10 px-4 text-sm"
+        aria-label="Share on WhatsApp"
+      >
+        📲 Share on WhatsApp
+      </a>
+      <button id="print-recipe" class="button-secondary min-h-10 px-4 text-sm" type="button">
+        🖨 Print
+      </button>
+      <button id="add-to-shopping" class="button-secondary min-h-10 px-4 text-sm" type="button">
+        🛒 Add to shopping list
+      </button>
+    </section>
+
+    <!-- ─── Ingredients + Method ─── -->
+    <section class="container-shell mt-10 grid gap-12 pb-16 lg:grid-cols-[300px_1fr]">
+
+      <!-- Ingredients -->
+      <aside>
+        <div class="sticky top-24">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-semibold">Ingredients</h2>
+            <!-- Serving scaler -->
+            <div class="flex items-center gap-1.5" aria-label="Adjust servings">
+              <button id="minus-servings" class="grid size-9 place-items-center rounded-full border border-[#ebebeb] bg-white text-lg font-light" type="button" aria-label="Fewer servings">−</button>
+              <span class="w-7 text-center text-sm font-semibold" id="servings-scaler">{recipe.servings}</span>
+              <button id="plus-servings" class="grid size-9 place-items-center rounded-full border border-[#ebebeb] bg-white text-lg font-light" type="button" aria-label="More servings">+</button>
+            </div>
+          </div>
+          <p class="mt-1 text-xs text-[#8f8f8f]">Serves <span id="serves-label">{recipe.servings}</span></p>
+
+          <ul class="mt-5 space-y-3" role="list">
+            {recipe.ingredients.map((ing) => (
+              <li class="flex items-start gap-3 text-sm">
+                <input type="checkbox" class="mt-1 h-4 w-4 cursor-pointer accent-[#E8841A]" aria-label={`${ing.name} checked`} />
+                <span>
+                  <strong><span class="qty" data-qty={ing.quantity}>{ing.quantity}</span> {ing.unit}</strong>
+                  {" "}{ing.name}
+                  {ing.note && <span class="text-[#8f8f8f]"> ({ing.note})</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          {recipe.substitutions && recipe.substitutions.length > 0 && (
+            <details class="mt-6 rounded-[12px] border border-[#ebebeb] bg-white p-4">
+              <summary class="cursor-pointer text-sm font-semibold">Substitutions</summary>
+              <div class="mt-4 space-y-3">
+                {recipe.substitutions.map((sub) => (
+                  <p class="text-xs leading-5 text-[#4d4d4d]">
+                    <strong>{sub.ingredient}</strong> → {sub.alternative}. {sub.note}
+                  </p>
+                ))}
+              </div>
+            </details>
+          )}
+        </div>
+      </aside>
+
+      <!-- Method -->
+      <div>
+        <div class="mb-6 flex items-center justify-between">
+          <h2 class="text-xl font-semibold">Method</h2>
+          <button id="cook-mode" class="button-saffron min-h-10 px-4 text-sm" type="button">
+            🍳 Cook mode
+          </button>
+        </div>
+
+        <ol class="space-y-4">
+          {steps.map((step, idx) => (
+            <li class="grid grid-cols-[48px_1fr] gap-4 rounded-[12px] border border-[#ebebeb] bg-white p-5">
+              <span class="grid size-10 place-items-center rounded-full bg-[#171717] text-sm font-semibold text-white self-start">{idx + 1}</span>
+              <div>
+                <p class="leading-7 text-[#4d4d4d]">{step.instruction}</p>
+                {step.timerMinutes && (
+                  <button
+                    class="mt-3 flex items-center gap-1.5 rounded-full border border-[#ebebeb] bg-[#fafafa] px-3 py-1.5 text-xs font-medium hover:border-[#E8841A] hover:text-[#E8841A] transition-colors"
+                    type="button"
+                    data-minutes={step.timerMinutes}
+                    aria-label={`Start ${step.timerMinutes} minute timer`}
+                  >
+                    ⏱ {step.timerMinutes >= 60
+                      ? `${Math.floor(step.timerMinutes/60)}h ${step.timerMinutes % 60 > 0 ? step.timerMinutes % 60 + "m" : ""}`
+                      : `${step.timerMinutes} min`} timer
+                  </button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <!-- Tips -->
+        {recipe.tips && recipe.tips.length > 0 && (
+          <div class="mt-10 rounded-[14px] border border-[#ebebeb] bg-[#FEF3E2] p-6">
+            <h3 class="font-semibold text-[#C66A0E]">💡 Tips &amp; tricks</h3>
+            <ul class="mt-4 space-y-2.5">
+              {recipe.tips.map((tip) => (
+                <li class="flex items-start gap-2.5 text-sm leading-6 text-[#4d4d4d]">
+                  <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E8841A]" aria-hidden="true"></span>
+                  {tip}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- FAQs -->
+        {recipe.faqs && recipe.faqs.length > 0 && (
+          <div class="mt-10">
+            <h3 class="text-xl font-semibold">Frequently asked questions</h3>
+            <div class="mt-4 space-y-3">
+              {recipe.faqs.map((faq) => (
+                <details class="rounded-[12px] border border-[#ebebeb] bg-white">
+                  <summary class="cursor-pointer p-5 text-sm font-semibold">{faq.q}</summary>
+                  <p class="border-t border-[#ebebeb] p-5 text-sm leading-6 text-[#4d4d4d]">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+  </article>
+
+  <!-- ─── Similar recipes ─── -->
+  {similar.length > 0 && (
+    <section class="border-t border-[#ebebeb] py-16">
+      <div class="container-shell">
+        <h2 class="text-2xl font-semibold tracking-[-0.03em]">You might also like</h2>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {similar.map((r) => <RecipeCard recipe={r} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ─── Cook mode dialog ─── -->
+  <dialog
+    id="cooking-dialog"
+    class="m-auto w-[min(700px,calc(100%-32px))] rounded-[18px] border-0 p-0 shadow-[0_32px_80px_rgba(0,0,0,0.25)]"
+  >
+    <div class="flex flex-col gap-6 p-7 sm:p-10">
+      <div class="flex items-center justify-between">
+        <p id="cook-step-label" class="eyebrow">Step 1 of {steps.length}</p>
+        <button id="close-cook" class="button-secondary size-10 p-0 text-lg" type="button" aria-label="Close cook mode">✕</button>
+      </div>
+      <p id="cook-step-text" class="min-h-28 text-2xl font-semibold leading-9 tracking-[-0.03em] sm:text-3xl sm:leading-10">
+        {steps[0]?.instruction}
+      </p>
+      <!-- Timer for this step -->
+      <div id="cook-timer-row" class="hidden">
+        <button id="cook-start-timer" class="button-saffron min-h-10 px-5 text-sm" type="button">Start timer</button>
+        <span id="cook-timer-display" class="ml-4 font-mono text-2xl font-semibold tabular-nums"></span>
+      </div>
+      <div class="flex items-center justify-between gap-4">
+        <button id="cook-prev" class="button-secondary" type="button">← Previous</button>
+        <div class="flex gap-1.5">
+          {steps.map((_, i) => (
+            <span class:list={["cook-dot h-1.5 w-1.5 rounded-full transition-colors", i === 0 ? "bg-[#171717]" : "bg-[#ebebeb]"]} data-idx={i}></span>
+          ))}
+        </div>
+        <button id="cook-next" class="button-primary" type="button">Next →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ─── Active timer toast ─── -->
+  <div id="timer-toast" class="pointer-events-none fixed bottom-6 right-6 hidden rounded-[12px] border border-[#ebebeb] bg-white p-4 shadow-[0_8px_32px_rgba(0,0,0,.12)]">
+    <p class="text-xs text-[#8f8f8f]">Timer</p>
+    <p id="timer-toast-text" class="mt-0.5 font-mono text-3xl font-semibold tabular-nums text-[#E8841A]"></p>
+    <button id="timer-cancel" class="mt-2 text-xs text-[#8f8f8f] underline underline-offset-2 hover:text-[#171717]" type="button">Cancel</button>
+  </div>
+
+  <script define:vars={{ steps, baseServings: recipe.servings }}>
+    // ─── Serving scaler ───
+    let servings = baseServings;
+    const servingsEl  = document.querySelector("#servings-value");
+    const scalerEl    = document.querySelector("#servings-scaler");
+    const servesLabel = document.querySelector("#serves-label");
+    const qtyEls      = document.querySelectorAll(".qty");
+
+    function updateServings() {
+      if (servingsEl)  servingsEl.textContent  = String(servings);
+      if (scalerEl)    scalerEl.textContent     = String(servings);
+      if (servesLabel) servesLabel.textContent  = String(servings);
+      qtyEls.forEach((el) => {
+        const base = parseFloat(el.dataset.qty);
+        const val  = base * servings / baseServings;
+        el.textContent = Number.isInteger(val) ? String(val) : val.toFixed(1);
+      });
+    }
+    document.querySelector("#minus-servings")?.addEventListener("click", () => { if (servings > 1) { servings--; updateServings(); } });
+    document.querySelector("#plus-servings")?.addEventListener("click", () => { if (servings < 24) { servings++; updateServings(); } });
+
+    // ─── Cook mode ───
+    let stepIdx = 0;
+    let cookTimerInterval = null;
+    let cookTimerSecs = 0;
+
+    const dialog    = document.querySelector("#cooking-dialog");
+    const stepLabel = document.querySelector("#cook-step-label");
+    const stepText  = document.querySelector("#cook-step-text");
+    const dots      = document.querySelectorAll(".cook-dot");
+    const timerRow  = document.querySelector("#cook-timer-row");
+    const timerDisp = document.querySelector("#cook-timer-display");
+    const startBtn  = document.querySelector("#cook-start-timer");
+
+    function renderCookStep() {
+      const s = steps[stepIdx];
+      if (stepLabel) stepLabel.textContent = `Step ${stepIdx + 1} of ${steps.length}`;
+      if (stepText)  stepText.textContent  = s.instruction;
+      dots.forEach((d, i) => {
+        d.classList.toggle("bg-[#171717]", i === stepIdx);
+        d.classList.toggle("bg-[#ebebeb]", i !== stepIdx);
+      });
+      // Show timer button if step has a timer
+      if (timerRow) timerRow.classList.toggle("hidden", !s.timerMinutes);
+      if (s.timerMinutes && startBtn) startBtn.textContent = `Start ${s.timerMinutes >= 60 ? Math.floor(s.timerMinutes/60) + 'h ' + (s.timerMinutes%60 || '') + 'm' : s.timerMinutes + ' min'} timer`;
+      if (timerDisp) timerDisp.textContent = "";
+      clearInterval(cookTimerInterval);
+    }
+
+    document.querySelector("#cook-mode")?.addEventListener("click", () => {
+      stepIdx = 0; renderCookStep(); dialog?.showModal();
+      // Request wake lock
+      if ("wakeLock" in navigator) {
+        navigator.wakeLock.request("screen").catch(() => {});
+      }
+    });
+    document.querySelector("#close-cook")?.addEventListener("click", () => { dialog?.close(); clearInterval(cookTimerInterval); });
+    document.querySelector("#cook-next")?.addEventListener("click", () => { if (stepIdx < steps.length - 1) { stepIdx++; renderCookStep(); } });
+    document.querySelector("#cook-prev")?.addEventListener("click", () => { if (stepIdx > 0) { stepIdx--; renderCookStep(); } });
+
+    // In-cook timer
+    startBtn?.addEventListener("click", () => {
+      const mins = steps[stepIdx].timerMinutes;
+      if (!mins) return;
+      cookTimerSecs = mins * 60;
+      clearInterval(cookTimerInterval);
+      const fmt = (s) => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+      if (timerDisp) timerDisp.textContent = fmt(cookTimerSecs);
+      cookTimerInterval = setInterval(() => {
+        cookTimerSecs--;
+        if (timerDisp) timerDisp.textContent = fmt(cookTimerSecs);
+        if (cookTimerSecs <= 0) { clearInterval(cookTimerInterval); if (timerDisp) timerDisp.textContent = "Done! ✓"; }
+      }, 1000);
+    });
+
+    // ─── Step timers (outside cook mode) ───
+    const toast      = document.querySelector("#timer-toast");
+    const toastText  = document.querySelector("#timer-toast-text");
+    let toastInterval = null;
+
+    document.querySelectorAll("[data-minutes]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const minutes = parseInt(btn.dataset.minutes, 10);
+        let secs = minutes * 60;
+        if (toast) toast.classList.remove("hidden");
+        clearInterval(toastInterval);
+        const fmt = (s) => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+        if (toastText) toastText.textContent = fmt(secs);
+        toastInterval = setInterval(() => {
+          secs--;
+          if (toastText) toastText.textContent = fmt(secs);
+          if (secs <= 0) { clearInterval(toastInterval); if (toastText) toastText.textContent = "Done! ✓"; }
+        }, 1000);
+      });
+    });
+    document.querySelector("#timer-cancel")?.addEventListener("click", () => {
+      clearInterval(toastInterval);
+      if (toast) toast.classList.add("hidden");
+    });
+
+    // ─── Print ───
+    document.querySelector("#print-recipe")?.addEventListener("click", () => window.print());
+
+    // ─── Shopping list ───
+    document.querySelector("#add-to-shopping")?.addEventListener("click", () => {
+      const items = Array.from(document.querySelectorAll(".qty")).map((el) => {
+        const li = el.closest("li");
+        return li?.textContent?.trim() ?? "";
+      }).filter(Boolean);
+      const existing = JSON.parse(localStorage.getItem("shoppingList") ?? "[]");
+      const merged = [...existing, ...items];
+      localStorage.setItem("shoppingList", JSON.stringify(merged));
+      const btn = document.querySelector("#add-to-shopping");
+      if (btn) { btn.textContent = "✓ Added to list"; setTimeout(() => { btn.textContent = "🛒 Add to shopping list"; }, 2000); }
+    });
+  </script>
+</Layout>

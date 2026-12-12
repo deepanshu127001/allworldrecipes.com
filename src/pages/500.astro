@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Server Error" description="Something went wrong on Recipes of India. Please try again.">
+
+  <section class="container-shell flex min-h-[80vh] flex-col items-center justify-center py-20 text-center">
+
+    <!-- Decorative number -->
+    <p class="select-none text-[120px] font-semibold leading-none tracking-[-0.055em] text-[#ebebeb] sm:text-[160px]"
+       aria-hidden="true">500</p>
+
+    <p class="eyebrow mt-6">Server error</p>
+    <h1 class="mt-3 text-[32px] font-semibold leading-10 tracking-[-0.045em] sm:text-[40px] sm:leading-[46px]">
+      Something went wrong.
+    </h1>
+    <p class="mt-4 max-w-sm text-base leading-7 text-[#4d4d4d]">
+      An unexpected error occurred on our end. This is usually temporary — please try refreshing the page, or come back in a few minutes.
+    </p>
+
+    <div class="mt-8 log-warning max-w-sm w-full text-left">
+      <strong>What happened?</strong> Our server encountered an unexpected condition. No data was lost and your saved recipes remain intact in your browser.
+    </div>
+
+    <!-- CTA buttons -->
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <button class="button-primary" onclick="window.location.reload()">Refresh page</button>
+      <a class="button-secondary" href="/">Go home</a>
+    </div>
+
+    <!-- Help links -->
+    <div class="mt-16 w-full max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Still having trouble?</p>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <a
+          href="/contact"
+          class="group flex items-start gap-4 rounded-[12px] border border-[#ebebeb] bg-white p-5 text-left transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,.07)]"
+        >
+          <span class="text-2xl" aria-hidden="true">✉️</span>
+          <div>
+            <p class="font-semibold text-[#171717] transition-colors group-hover:text-[#E8841A]">Contact Us</p>
+            <p class="mt-0.5 text-xs text-[#8f8f8f]">Report the issue and we'll look into it.</p>
+          </div>
+        </a>
+        <a
+          href="/recipes"
+          class="group flex items-start gap-4 rounded-[12px] border border-[#ebebeb] bg-white p-5 text-left transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,.07)]"
+        >
+          <span class="text-2xl" aria-hidden="true">🍽️</span>
+          <div>
+            <p class="font-semibold text-[#171717] transition-colors group-hover:text-[#E8841A]">Browse Recipes</p>
+            <p class="mt-0.5 text-xs text-[#8f8f8f]">The main recipe collection should still be working.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+</Layout>

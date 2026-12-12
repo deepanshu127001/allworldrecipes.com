@@ -1,0 +1,228 @@
+---
+import Layout from "../layouts/Layout.astro";
+import RecipeCard from "../components/RecipeCard.astro";
+import { recipes, indianRegions } from "../data/recipes";
+
+const vegCount = recipes.filter(r => r.diet.includes("veg")).length;
+const nonVegCount = recipes.filter(r => r.diet.includes("non-veg")).length;
+const veganCount = recipes.filter(r => r.diet.includes("vegan")).length;
+const courses = ["breakfast", "main", "side", "snack", "dessert"];
+const diets = ["veg", "vegan", "non-veg", "jain", "gluten-free"];
+---
+<Layout title="All Recipes" description="Browse all Indian recipes — filter by region, diet, course, spice level and cooking time.">
+
+  <div class="container-shell py-10">
+    <div class="mb-8">
+      <p class="eyebrow">Recipes of India</p>
+      <h1 class="mt-3 text-[36px] font-semibold leading-[42px] tracking-[-0.045em]">All Recipes</h1>
+      <p class="mt-2 text-sm text-[#4d4d4d]">{recipes.length} recipes · filter by region, diet, spice level and time</p>
+    </div>
+
+    <!-- ─── Diet quick-filter cards ─── -->
+    <div class="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {[
+        { value: "all",     label: "All Recipes",    count: recipes.length },
+        { value: "veg",     label: "Vegetarian",     count: vegCount },
+        { value: "non-veg", label: "Non-Vegetarian", count: nonVegCount },
+        { value: "vegan",   label: "Vegan",          count: veganCount },
+      ].map((d, i) => (
+        <button
+          class:list={["filter-pill diet-card", i === 0 ? "active" : ""]}
+          data-filter="diet"
+          data-value={d.value}
+        >
+          {d.value === "all"     && <span class="text-[18px] leading-none" aria-hidden="true">🍽️</span>}
+          {d.value === "veg"     && <span class="inline-block size-[18px] rounded-sm bg-green-600" aria-hidden="true"></span>}
+          {d.value === "non-veg" && <span class="inline-block size-[18px] rounded-sm bg-red-600" aria-hidden="true"></span>}
+          {d.value === "vegan"   && <span class="text-[18px] leading-none" aria-hidden="true">🌿</span>}
+          <strong class="text-sm font-semibold">{d.label}</strong>
+          <span class="diet-count">{d.count} recipes</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="lg:grid lg:grid-cols-[260px_1fr] lg:gap-10">
+
+      <!-- ─── Sidebar filters ─── -->
+      <aside class="mb-8 lg:mb-0">
+        <div class="sticky top-24 space-y-6">
+
+          <div>
+            <label for="filter-search" class="mb-2 block text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Search</label>
+            <input id="filter-search" type="search" placeholder="Search recipes…" class="field w-full" autocomplete="off" />
+          </div>
+
+          <div>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Region</p>
+            <div class="flex flex-wrap gap-2">
+              <button class="filter-pill active" data-filter="region" data-value="all">All</button>
+              {indianRegions.map((r) => (
+                <button class="filter-pill" data-filter="region" data-value={r.slug}>{r.name}</button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Diet</p>
+            <div class="flex flex-wrap gap-2">
+              <button class="filter-pill active" data-filter="diet" data-value="all">All</button>
+              {diets.map((d) => (
+                <button class="filter-pill" data-filter="diet" data-value={d}>{d.charAt(0).toUpperCase() + d.slice(1)}</button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Course</p>
+            <div class="flex flex-wrap gap-2">
+              <button class="filter-pill active" data-filter="course" data-value="all">All</button>
+              {courses.map((c) => (
+                <button class="filter-pill" data-filter="course" data-value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Max time</p>
+            <div class="flex flex-wrap gap-2">
+              {[["all", "Any"], ["30", "≤ 30 min"], ["45", "≤ 45 min"], ["60", "≤ 1 h"]].map(([v, l]) => (
+                <button class:list={["filter-pill", v === "all" ? "active" : ""]} data-filter="maxtime" data-value={v}>{l}</button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Max spice</p>
+            <div class="flex flex-wrap gap-2">
+              {[["all", "Any"], ["1", "🌶"], ["2", "🌶🌶"], ["3", "🌶🌶🌶"]].map(([v, l]) => (
+                <button class:list={["filter-pill", v === "all" ? "active" : ""]} data-filter="spice" data-value={v}>{l}</button>
+              ))}
+            </div>
+          </div>
+
+          <button id="clear-filters" class="button-secondary w-full text-sm">Clear all filters</button>
+        </div>
+      </aside>
+
+      <!-- ─── Recipe grid ─── -->
+      <div>
+        <div id="recipe-count" class="mb-5 text-sm text-[#8f8f8f]">{recipes.length} recipes</div>
+        <div id="recipe-grid" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {recipes.map((recipe) => <RecipeCard recipe={recipe} />)}
+        </div>
+        <p id="no-results" class="hidden mt-16 text-center text-sm text-[#8f8f8f]">
+          No recipes match your filters.
+          <button id="clear-from-empty" class="underline underline-offset-4">Clear filters</button>
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const state: Record<string, string> = {
+    region: "all", diet: "all", course: "all", maxtime: "all", spice: "all", search: "",
+  };
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".recipe-card"));
+  const count = document.querySelector<HTMLElement>("#recipe-count")!;
+  const noResults = document.querySelector<HTMLElement>("#no-results")!;
+
+  function matches(card: HTMLElement): boolean {
+    const region = card.dataset.region ?? "";
+    const diet   = card.dataset.diet ?? "";
+    const course = card.dataset.course ?? "";
+    const time   = parseInt(card.dataset.time ?? "0", 10);
+    const spice  = parseInt(card.dataset.spice ?? "5", 10);
+    const title  = card.dataset.title ?? "";
+
+    if (state.region !== "all" && region !== state.region) return false;
+    if (state.diet !== "all" && !diet.split(" ").includes(state.diet)) return false;
+    if (state.course !== "all" && course !== state.course) return false;
+    if (state.maxtime !== "all" && time > parseInt(state.maxtime, 10)) return false;
+    if (state.spice !== "all" && spice > parseInt(state.spice, 10)) return false;
+    if (state.search && !title.includes(state.search.toLowerCase())) return false;
+    return true;
+  }
+
+  function applyFilters() {
+    let visible = 0;
+    cards.forEach((card) => {
+      const show = matches(card);
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    count.textContent = `${visible} recipe${visible !== 1 ? "s" : ""}`;
+    noResults.classList.toggle("hidden", visible > 0);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".filter-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter!;
+      const value = btn.dataset.value!;
+      state[filter] = value;
+      document.querySelectorAll<HTMLButtonElement>(`.filter-pill[data-filter="${filter}"]`).forEach((b) => {
+        b.classList.toggle("active", b.dataset.value === value);
+      });
+      applyFilters();
+      // Sync diet changes back to the global nav toggle
+      if (filter === "diet") {
+        const globalMode = ["veg", "non-veg"].includes(value) ? value : "all";
+        localStorage.setItem("dietToggle", globalMode);
+        window.dispatchEvent(new CustomEvent("dietModeChange", { detail: { mode: globalMode, source: "sidebar" } }));
+      }
+    });
+  });
+
+  const searchInput = document.querySelector<HTMLInputElement>("#filter-search");
+  searchInput?.addEventListener("input", () => {
+    state.search = searchInput.value.trim();
+    applyFilters();
+  });
+
+  function clearAll() {
+    Object.keys(state).forEach((k) => { state[k] = k === "search" ? "" : "all"; });
+    if (searchInput) searchInput.value = "";
+    document.querySelectorAll<HTMLButtonElement>(".filter-pill").forEach((b) => {
+      b.classList.toggle("active", b.dataset.value === "all");
+    });
+    localStorage.setItem("dietToggle", "all");
+    window.dispatchEvent(new CustomEvent("dietModeChange", { detail: { mode: "all", source: "sidebar" } }));
+    applyFilters();
+  }
+  document.querySelector("#clear-filters")?.addEventListener("click", clearAll);
+  document.querySelector("#clear-from-empty")?.addEventListener("click", clearAll);
+
+  // Pre-select diet from global toggle (localStorage), then URL params override
+  const savedDiet = localStorage.getItem("dietToggle") ?? "all";
+  if (savedDiet !== "all") {
+    state.diet = savedDiet;
+    document.querySelectorAll<HTMLButtonElement>(".filter-pill[data-filter='diet']").forEach((b) => {
+      b.classList.toggle("active", b.dataset.value === savedDiet);
+    });
+  }
+
+  // Pre-select from URL params (overrides localStorage)
+  const params = new URLSearchParams(window.location.search);
+  ["diet", "region", "course", "maxtime", "spice"].forEach((key) => {
+    const val = params.get(key);
+    if (val) {
+      state[key] = val;
+      document.querySelectorAll<HTMLButtonElement>(`.filter-pill[data-filter="${key}"]`).forEach((b) => {
+        b.classList.toggle("active", b.dataset.value === val);
+      });
+    }
+  });
+  applyFilters();
+
+  // When nav toggle changes, update sidebar + refilter
+  window.addEventListener("dietModeChange", (e) => {
+    const { mode, source } = (e as CustomEvent).detail;
+    if (source === "sidebar") return;
+    state.diet = mode;
+    document.querySelectorAll<HTMLButtonElement>(".filter-pill[data-filter='diet']").forEach((b) => {
+      b.classList.toggle("active", b.dataset.value === mode);
+    });
+    applyFilters();
+  });
+</script>

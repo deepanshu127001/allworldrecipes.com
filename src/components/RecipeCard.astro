@@ -1,0 +1,103 @@
+---
+import type { Recipe } from "../data/recipes";
+interface Props { recipe: Recipe; size?: "sm" | "md" }
+const { recipe, size = "md" } = Astro.props;
+const totalMinutes = recipe.prepMinutes + recipe.cookMinutes;
+const timeLabel = totalMinutes >= 60
+  ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60 > 0 ? (totalMinutes % 60) + "m" : ""}`
+  : `${totalMinutes} min`;
+
+const primaryDiet = recipe.diet[0];
+const dietDot: Record<string, string> = {
+  "veg":        "text-green-600",
+  "vegan":      "text-green-600",
+  "non-veg":    "text-red-600",
+  "jain":       "text-amber-700",
+  "gluten-free":"text-blue-700",
+};
+const dietSquare: Record<string, string> = {
+  "veg":        "bg-green-600",
+  "vegan":      "border-2 border-green-600 bg-transparent",
+  "non-veg":    "bg-red-600",
+  "jain":       "bg-amber-500",
+  "gluten-free":"bg-blue-600",
+};
+const squareClass = primaryDiet ? (dietSquare[primaryDiet] ?? "bg-[#8f8f8f]") : "bg-[#8f8f8f]";
+---
+<article
+  class:list={["recipe-card group overflow-hidden rounded-[12px] border border-[#ebebeb] bg-white transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,.07)]", size === "sm" ? "text-sm" : ""]}
+  data-title={recipe.title.toLowerCase()}
+  data-region={recipe.regionSlug}
+  data-diet={recipe.diet.join(" ")}
+  data-course={recipe.course}
+  data-spice={recipe.spiceLevel}
+  data-time={totalMinutes}
+>
+  <a href={`/recipes/${recipe.slug}`} class="block overflow-hidden" tabindex="-1" aria-hidden="true">
+    <img
+      class:list={["w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]", size === "sm" ? "aspect-[3/2]" : "aspect-[4/3]"]}
+      src={recipe.image}
+      alt=""
+      loading="lazy"
+    />
+  </a>
+  <div class:list={["flex flex-col gap-3", size === "sm" ? "p-4" : "p-5"]}>
+    <!-- Top row: region · time -->
+    <div class="flex items-center justify-between gap-2 text-xs text-[#8f8f8f]">
+      <span class="truncate">{recipe.region}</span>
+      <span class="shrink-0">{timeLabel}</span>
+    </div>
+
+    <!-- Title -->
+    <a href={`/recipes/${recipe.slug}`}>
+      <h3 class:list={["font-semibold leading-snug tracking-[-0.02em] hover:text-[#E8841A] transition-colors", size === "sm" ? "text-base" : "text-lg"]}>{recipe.title}</h3>
+    </a>
+
+    <!-- Description -->
+    {size !== "sm" && (
+      <p class="line-clamp-2 text-sm leading-5 text-[#4d4d4d]">{recipe.description}</p>
+    )}
+
+    <!-- Bottom row: diet dot + spice level + save button -->
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <!-- Indian veg/non-veg indicator dot -->
+        <span class:list={["inline-block size-3 rounded-sm", squareClass]} title={primaryDiet ?? ""}></span>
+        <!-- Spice level chillies -->
+        <span class="flex items-center gap-0.5" aria-label={`Spice level ${recipe.spiceLevel} out of 5`}>
+          {Array.from({ length: 5 }, (_, i) => (
+            <span class:list={["text-sm", i < recipe.spiceLevel ? "chilli-filled" : "chilli-empty"]}>🌶</span>
+          ))}
+        </span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        {recipe.rating && (
+          <span class="text-xs text-[#8f8f8f]">★ {recipe.rating.average.toFixed(1)}</span>
+        )}
+        <button
+          class="save-recipe grid size-9 place-items-center rounded-full border border-[#ebebeb] bg-white text-sm transition-colors hover:border-[#E8841A] hover:text-[#E8841A]"
+          type="button"
+          data-slug={recipe.slug}
+          aria-label={`Save ${recipe.title}`}
+        >♡</button>
+      </div>
+    </div>
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".save-recipe").forEach((btn) => {
+    const slug = btn.dataset.slug;
+    if (!slug) return;
+    const saved = JSON.parse(localStorage.getItem("savedRecipes") ?? "[]") as string[];
+    if (saved.includes(slug)) { btn.textContent = "♥"; btn.setAttribute("aria-label", "Recipe saved"); }
+    btn.addEventListener("click", () => {
+      const current = JSON.parse(localStorage.getItem("savedRecipes") ?? "[]") as string[];
+      const exists = current.includes(slug);
+      const next = exists ? current.filter((s) => s !== slug) : [...current, slug];
+      localStorage.setItem("savedRecipes", JSON.stringify(next));
+      btn.textContent = exists ? "♡" : "♥";
+      btn.setAttribute("aria-label", exists ? `Save ${slug}` : "Recipe saved");
+    });
+  });
+</script>

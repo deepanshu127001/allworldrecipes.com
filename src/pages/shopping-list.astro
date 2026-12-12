@@ -1,0 +1,99 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Shopping List" description="Your auto-generated Indian grocery shopping list from saved recipes.">
+  <section class="container-shell max-w-[700px] py-12">
+    <p class="eyebrow">Your grocery list</p>
+    <h1 class="mt-3 text-[36px] font-semibold leading-[42px] tracking-[-0.045em]">Shopping List</h1>
+    <p class="mt-2 text-sm text-[#4d4d4d]">Items added from recipes appear here. Check them off as you shop.</p>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      <form id="add-form" class="flex flex-1 gap-2">
+        <input id="add-input" class="field flex-1" type="text" placeholder="Add an item manually…" autocomplete="off" />
+        <button class="button-primary shrink-0" type="submit">Add</button>
+      </form>
+    </div>
+
+    <div class="mt-5 flex gap-2">
+      <button id="clear-checked" class="button-secondary text-sm" type="button">Clear checked</button>
+      <button id="clear-all" class="button-secondary text-sm" type="button">Clear all</button>
+      <button id="copy-list" class="button-secondary text-sm" type="button">Copy list</button>
+    </div>
+
+    <ul id="shopping-items" class="mt-6 space-y-2"></ul>
+    <p id="list-empty" class="mt-10 text-center text-sm text-[#8f8f8f]">
+      No items yet.
+      <a href="/recipes" class="underline underline-offset-4 hover:text-[#E8841A]">Add ingredients from a recipe →</a>
+    </p>
+  </section>
+
+  <script>
+    const list  = document.querySelector<HTMLElement>("#shopping-items")!;
+    const empty = document.querySelector<HTMLElement>("#list-empty")!;
+    const addForm  = document.querySelector<HTMLFormElement>("#add-form")!;
+    const addInput = document.querySelector<HTMLInputElement>("#add-input")!;
+
+    type ListItem = { text: string; checked: boolean };
+    let items: ListItem[] = JSON.parse(localStorage.getItem("shoppingList") ?? "[]");
+    // Handle both string[] (from recipe detail) and {text,checked}[] formats
+    items = items.map((i: any) => typeof i === "string" ? { text: i, checked: false } : i);
+
+    function save() { localStorage.setItem("shoppingList", JSON.stringify(items)); }
+
+    function renderItem(item: ListItem, idx: number) {
+      const li = document.createElement("li");
+      li.className = "flex items-center gap-3 rounded-[12px] border border-[#ebebeb] bg-white p-4";
+      li.innerHTML = `
+        <input type="checkbox" class="size-4 cursor-pointer accent-[#E8841A]" ${item.checked ? "checked" : ""} aria-label="${item.text}">
+        <span class="flex-1 text-sm${item.checked ? " line-through text-[#8f8f8f]" : ""}">${item.text}</span>
+        <button type="button" class="text-xs text-[#8f8f8f] hover:text-[#E8841A]" aria-label="Remove ${item.text}">✕</button>`;
+      const cb = li.querySelector<HTMLInputElement>("input")!;
+      cb.addEventListener("change", () => {
+        items[idx].checked = cb.checked;
+        li.querySelector("span")!.classList.toggle("line-through", cb.checked);
+        li.querySelector("span")!.classList.toggle("text-[#8f8f8f]", cb.checked);
+        save();
+      });
+      li.querySelector("button")!.addEventListener("click", () => {
+        items.splice(idx, 1);
+        save();
+        render();
+      });
+      return li;
+    }
+
+    function render() {
+      list.innerHTML = "";
+      items.forEach((item, i) => list.appendChild(renderItem(item, i)));
+      empty.classList.toggle("hidden", items.length > 0);
+    }
+
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = addInput.value.trim();
+      if (!text) return;
+      items.push({ text, checked: false });
+      save();
+      render();
+      addInput.value = "";
+    });
+
+    document.querySelector("#clear-checked")?.addEventListener("click", () => {
+      items = items.filter((i) => !i.checked);
+      save(); render();
+    });
+    document.querySelector("#clear-all")?.addEventListener("click", () => {
+      if (confirm("Clear entire list?")) { items = []; save(); render(); }
+    });
+    document.querySelector("#copy-list")?.addEventListener("click", () => {
+      const text = items.map((i) => (i.checked ? "✓ " : "• ") + i.text).join("\n");
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector("#copy-list")!;
+        btn.textContent = "Copied! ✓";
+        setTimeout(() => { btn.textContent = "Copy list"; }, 2000);
+      });
+    });
+
+    render();
+  </script>
+</Layout>

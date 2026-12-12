@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Sign in">
+  <section class="container-shell max-w-[480px] py-16">
+    <p class="eyebrow">Welcome back</p><h1 class="mt-3 text-[40px] font-semibold tracking-[-0.04em]">Sign in</h1>
+    <form class="mt-8 grid gap-5 rounded-[12px] border border-[#ebebeb] bg-white p-6">
+      <label class="grid gap-2 text-sm font-medium">Email<input class="field" type="email" required /></label>
+      <label class="grid gap-2 text-sm font-medium">Password<input class="field" type="password" required /></label>
+      <button class="button-primary w-full" type="submit">Sign in</button>
+    </form>
+  </section>
+</Layout>

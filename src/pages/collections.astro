@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import RecipeCard from "../components/RecipeCard.astro";
+import { recipes } from "../data/recipes";
+---
+<Layout title="Recipe collections" description="Browse curated collections for every kind of meal.">
+  <section class="container-shell py-12">
+    <p class="eyebrow">Curated collections</p>
+    <h1 class="mt-3 text-[44px] font-semibold leading-[48px] tracking-[-0.05em]">A recipe for every moment</h1>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {[
+        ["30-minute dinners", recipes.filter((r) => r.prepMinutes + r.cookMinutes <= 30)],
+        ["Vegetarian table", recipes.filter((r) => r.diet.includes("Vegetarian"))],
+        ["Weekend favorites", recipes.filter((r) => r.difficulty !== "Easy")],
+      ].map(([title, items]) => (
+        <section class="rounded-[12px] border border-[#ebebeb] bg-white p-5">
+          <h2 class="text-xl font-semibold">{title as string}</h2>
+          <div class="mt-4 space-y-3">{(items as typeof recipes).slice(0, 3).map((recipe) => <a class="block border-t border-[#ebebeb] pt-3 text-sm font-medium" href={`/recipes/${recipe.slug}`}>{recipe.title}</a>)}</div>
+        </section>
+      ))}
+    </div>
+  </section>
+</Layout>

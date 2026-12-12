@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { recipes } from "../data/recipes";
+---
+<Layout title="Saved Recipes" description="Your saved Indian recipes — cook them, share them, plan your week.">
+  <section class="container-shell py-12">
+    <p class="eyebrow">Your kitchen library</p>
+    <h1 class="mt-3 text-[36px] font-semibold leading-[42px] tracking-[-0.045em]">Saved Recipes</h1>
+    <p class="mt-2 text-sm text-[#4d4d4d]">Recipes you saved from your phone or browser — stored locally.</p>
+
+    <div id="saved-empty" class="mt-10 rounded-[14px] border border-dashed border-[#d4d4d4] bg-white py-20 text-center">
+      <p class="text-4xl" aria-hidden="true">♡</p>
+      <p class="mt-4 text-sm text-[#4d4d4d]">No saved recipes yet.</p>
+      <a class="button-primary mt-5 inline-flex" href="/recipes">Browse recipes</a>
+    </div>
+
+    <div id="saved-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <script define:vars={{ recipeData: recipes }}>
+    const grid  = document.querySelector("#saved-grid");
+    const empty = document.querySelector("#saved-empty");
+    const slugs = JSON.parse(localStorage.getItem("savedRecipes") ?? "[]");
+    const saved = recipeData.filter((r) => slugs.includes(r.slug));
+
+    if (saved.length && grid && empty) {
+      empty.classList.add("hidden");
+      grid.innerHTML = saved.map((r) => {
+        const mins = r.prepMinutes + r.cookMinutes;
+        const dot = r.diet[0] === "non-veg" ? "#dc2626" : "#16a34a";
+        return `
+          <article class="group overflow-hidden rounded-[12px] border border-[#ebebeb] bg-white">
+            <a href="/recipes/${r.slug}">
+              <img class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" src="${r.image}" alt="" loading="lazy">
+            </a>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 text-xs text-[#8f8f8f]">
+                <span>${r.region} · ${mins} min</span>
+                <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${dot}"></span>
+              </div>
+              <a href="/recipes/${r.slug}"><h3 class="mt-2 text-lg font-semibold">${r.title}</h3></a>
+              <button
+                class="unsave mt-3 text-xs text-[#8f8f8f] underline underline-offset-2 hover:text-[#E8841A]"
+                data-slug="${r.slug}"
+                type="button"
+              >Remove</button>
+            </div>
+          </article>`;
+      }).join("");
+
+      grid.querySelectorAll(".unsave").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slug = btn.dataset.slug;
+          const current = JSON.parse(localStorage.getItem("savedRecipes") ?? "[]");
+          localStorage.setItem("savedRecipes", JSON.stringify(current.filter((s) => s !== slug)));
+          btn.closest("article")?.remove();
+          if (!grid.children.length) { empty.classList.remove("hidden"); }
+        });
+      });
+    }
+  </script>
+</Layout>

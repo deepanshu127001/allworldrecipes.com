@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Contact Us" description="Get in touch with Recipes of India — recipe suggestions, corrections, feedback and partnerships.">
+
+  <section class="container-shell py-16">
+    <div class="grid gap-16 lg:grid-cols-[1fr_420px]">
+
+      <!-- ─── Left: info ─── -->
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h1 class="mt-3 text-[44px] font-semibold tracking-[-0.05em]">Contact Us</h1>
+        <p class="mt-5 max-w-lg text-base leading-7 text-[#4d4d4d]">
+          We love hearing from our readers. Whether you've found an error in a recipe, want to suggest a dish that's missing, or just want to say hello — drop us a message.
+        </p>
+
+        <div class="mt-10 space-y-6">
+          {[
+            {
+              icon: "🍽️",
+              title: "Recipe suggestions",
+              desc: "Know a regional Indian recipe that deserves a spot on the site? Tell us the dish name, region, and what makes it special.",
+            },
+            {
+              icon: "✏️",
+              title: "Corrections",
+              desc: "Spotted a wrong ingredient, incorrect spice level or a step that doesn't make sense? We're grateful for every correction.",
+            },
+            {
+              icon: "🤝",
+              title: "Partnerships",
+              desc: "Kitchen brands, spice producers and food publications — we're open to relevant, non-intrusive collaborations. No ad networks.",
+            },
+            {
+              icon: "📸",
+              title: "Photography",
+              desc: "Professional food photographers based in India — we're always looking for authentic, high-quality recipe photography.",
+            },
+          ].map((item) => (
+            <div class="flex gap-4">
+              <span class="mt-0.5 text-2xl shrink-0">{item.icon}</span>
+              <div>
+                <h3 class="font-semibold text-[#171717]">{item.title}</h3>
+                <p class="mt-1 text-sm leading-6 text-[#4d4d4d]">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 rounded-[12px] border border-[#ebebeb] bg-[#fafafa] p-5 text-sm text-[#4d4d4d]">
+          <p class="font-semibold text-[#171717]">Response time</p>
+          <p class="mt-1">We aim to respond to all messages within 3–5 business days. Recipe corrections are usually actioned within 7 days.</p>
+        </div>
+      </div>
+
+      <!-- ─── Right: form ─── -->
+      <div>
+        <form
+          id="contact-form"
+          class="grid gap-5 rounded-[16px] border border-[#ebebeb] bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,.05)]"
+          novalidate
+        >
+          <label class="grid gap-2 text-sm font-medium text-[#171717]">
+            Your name
+            <input class="field" type="text" name="name" placeholder="Priya Sharma" required autocomplete="name" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-medium text-[#171717]">
+            Email address
+            <input class="field" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-medium text-[#171717]">
+            Subject
+            <select class="field" name="subject" required>
+              <option value="" disabled selected>Select a reason…</option>
+              <option value="recipe-suggestion">Recipe suggestion</option>
+              <option value="correction">Recipe correction</option>
+              <option value="general">General feedback</option>
+              <option value="partnership">Partnership enquiry</option>
+              <option value="photography">Photography</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label class="grid gap-2 text-sm font-medium text-[#171717]">
+            Message
+            <textarea
+              class="field h-36 resize-y py-3"
+              name="message"
+              placeholder="Tell us about the recipe, the correction, or your idea…"
+              required
+            ></textarea>
+          </label>
+
+          <button class="button-primary" type="submit">Send message</button>
+
+          <p id="form-success" class="hidden log-success text-sm">
+            Message sent! We'll get back to you within a few days.
+          </p>
+          <p id="form-error" class="hidden log-error text-sm">
+            Something went wrong. Please try again or email us directly.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Related ─── -->
+  <section class="border-t border-[#ebebeb] bg-white py-16">
+    <div class="container-shell">
+      <p class="eyebrow">More from us</p>
+      <h2 class="mt-3 text-[28px] font-semibold leading-9 tracking-[-0.04em]">Keep exploring</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <a
+          href="/about"
+          class="group flex flex-col gap-3 rounded-[12px] border border-[#ebebeb] bg-[#fafafa] p-6 transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,.07)]"
+        >
+          <span class="text-2xl">🌏</span>
+          <h3 class="font-semibold text-[#171717] transition-colors group-hover:text-[#E8841A]">About Us</h3>
+          <p class="text-sm text-[#4d4d4d]">Why we built Recipes of India and what makes it different.</p>
+        </a>
+        <a
+          href="/privacy-policy"
+          class="group flex flex-col gap-3 rounded-[12px] border border-[#ebebeb] bg-[#fafafa] p-6 transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,.07)]"
+        >
+          <span class="text-2xl">🔒</span>
+          <h3 class="font-semibold text-[#171717] transition-colors group-hover:text-[#E8841A]">Privacy Policy</h3>
+          <p class="text-sm text-[#4d4d4d]">How we handle your data — spoiler: we store almost nothing.</p>
+        </a>
+        <a
+          href="/recipes"
+          class="group flex flex-col gap-3 rounded-[12px] border border-[#ebebeb] bg-[#fafafa] p-6 transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,.07)]"
+        >
+          <span class="text-2xl">🍽️</span>
+          <h3 class="font-semibold text-[#171717] transition-colors group-hover:text-[#E8841A]">Browse Recipes</h3>
+          <p class="text-sm text-[#4d4d4d]">Explore hundreds of authentic Indian recipes by region, diet and time.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const success = document.querySelector<HTMLElement>("#form-success");
+  const error = document.querySelector<HTMLElement>("#form-error");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    // Simulated submission — in production, replace with fetch() to a form handler
+    success?.classList.remove("hidden");
+    error?.classList.add("hidden");
+    form.reset();
+    setTimeout(() => success?.classList.add("hidden"), 6000);
+  });
+</script>

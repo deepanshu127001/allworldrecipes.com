@@ -1,0 +1,7 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RecipeCard from "../../components/RecipeCard.astro";
+import { recipes } from "../../data/recipes";
+const items = recipes.filter((r) => r.diet.includes("veg"));
+---
+<Layout title="Vegetarian recipes"><section class="container-shell py-12"><p class="eyebrow">Plant-forward</p><h1 class="mt-3 text-[44px] font-semibold tracking-[-0.05em]">Vegetarian recipes</h1><div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{items.map((recipe)=><RecipeCard recipe={recipe}/>)}</div></section></Layout>

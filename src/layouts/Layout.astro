@@ -1,23 +1,231 @@
+---
+import "../styles/global.css";
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  recipeJsonLd?: object;
+}
+const {
+  title,
+  description = "Thousands of authentic Indian recipes, organized by region, occasion and diet. Butter Chicken to Masala Dosa — cook India at home.",
+  ogImage,
+  recipeJsonLd,
+} = Astro.props;
+const canonicalUrl = `https://recipesofindia.com${Astro.url.pathname}`;
+const resolvedOg = ogImage ?? "https://recipesofindia.com/og-default.jpg";
+---
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} — Recipes of India</title>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={`${title} — Recipes of India`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={resolvedOg} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={resolvedOg} />
+
+    <!-- Fonts: Geist from Vercel CDN (open-source) -->
+    <link rel="preconnect" href="https://assets.vercel.com" />
+    <link rel="preload" as="font" href="https://assets.vercel.com/raw/upload/fonts/geist/GeistVariableVF.woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('https://assets.vercel.com/raw/upload/fonts/geist/GeistVariableVF.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
+    </style>
+
+    {recipeJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(recipeJsonLd)} />
+    )}
+  </head>
+  <body class="bg-[#fafafa] text-[#171717] antialiased">
+
+    <!-- ─── Navigation ─── -->
+    <header class="relative sticky top-0 z-50 border-b border-[#ebebeb] bg-[#fafafa]/95 backdrop-blur">
+      <nav class="container-shell flex h-16 items-center justify-between gap-4" aria-label="Main navigation">
+
+        <!-- Logo -->
+        <a href="/" class="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight" aria-label="Recipes of India — home">
+          <span class="grid size-8 place-items-center rounded-full bg-[#171717] text-xs text-white select-none" aria-hidden="true">RI</span>
+          <span class="hidden sm:inline">Recipes of India</span>
+        </a>
+
+        <!-- Nav links (desktop: inline; mobile: dropdown) -->
+        <div id="main-menu" class="absolute left-0 right-0 top-16 hidden w-full border-b border-[#ebebeb] bg-white p-5 shadow-sm md:static md:flex md:w-auto md:flex-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+          <div class="flex flex-col gap-1 md:flex-row md:items-center">
+            <a class="rounded-full px-3 py-2 text-sm text-[#4d4d4d] transition-colors hover:bg-white hover:text-[#171717]" href="/recipes">Recipes</a>
+            <a class="rounded-full px-3 py-2 text-sm text-[#4d4d4d] transition-colors hover:bg-white hover:text-[#171717]" href="/cuisines">Cuisines</a>
+            <a class="rounded-full px-3 py-2 text-sm text-[#4d4d4d] transition-colors hover:bg-white hover:text-[#171717]" href="/ingredients">Glossary</a>
+            <a class="rounded-full px-3 py-2 text-sm text-[#4d4d4d] transition-colors hover:bg-white hover:text-[#171717]" href="/meal-planner">Meal Planner</a>
+            <a class="rounded-full px-3 py-2 text-sm text-[#4d4d4d] transition-colors hover:bg-white hover:text-[#171717]" href="/search">Search</a>
+          </div>
+          <!-- Mobile-only extras inside the dropdown -->
+          <div class="mt-4 md:hidden">
+            <button class="theme-toggle button-secondary w-full min-h-11" type="button" aria-label="Toggle dark mode">Toggle appearance</button>
+          </div>
+        </div>
+
+        <!-- Right: diet toggle (always visible) + dark mode (desktop) + hamburger (mobile) -->
+        <div class="flex shrink-0 items-center gap-2">
+          <!-- Veg / Non-Veg toggle — always in the sticky bar -->
+          <div class="diet-toggle-wrap" role="group" aria-label="Diet mode filter">
+            <button class="diet-mode-btn px-2.5 sm:px-[11px]" type="button" data-diet="veg" aria-pressed="false">
+              <span class="inline-block size-2.5 shrink-0 rounded-sm bg-green-600" aria-hidden="true"></span>
+              <span class="hidden min-[480px]:inline">Veg</span>
+            </button>
+            <span class="w-px self-stretch bg-[#ebebeb]" aria-hidden="true"></span>
+            <button class="diet-mode-btn px-2.5 sm:px-[11px]" type="button" data-diet="non-veg" aria-pressed="false">
+              <span class="inline-block size-2.5 shrink-0 rounded-sm bg-red-600" aria-hidden="true"></span>
+              <span class="hidden min-[480px]:inline">Non-Veg</span>
+            </button>
+          </div>
+          <!-- Dark mode — desktop only -->
+          <button class="theme-toggle button-secondary hidden size-10 p-0 text-sm md:inline-flex" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">◐</button>
+          <!-- Hamburger — mobile only -->
+          <button id="menu-toggle" class="button-secondary size-10 p-0 text-sm md:hidden" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open menu">☰</button>
+        </div>
+      </nav>
+    </header>
+
+    <main><slot /></main>
+
+    <!-- ─── Footer ─── -->
+    <footer class="mt-24 border-t border-[#ebebeb] bg-white">
+      <div class="container-shell grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div>
+          <a href="/" class="font-semibold text-[#171717]">Recipes of India</a>
+          <p class="mt-3 max-w-xs text-sm leading-6 text-[#4d4d4d]">Thousands of authentic Indian recipes — by region, festival and diet. Cooked with love, explained clearly.</p>
+          <p class="mt-4 text-xs text-[#8f8f8f]">© 2026 Recipes of India</p>
+        </div>
+        <div>
+          <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Discover</p>
+          <div class="flex flex-col gap-3 text-sm text-[#4d4d4d]">
+            <a href="/recipes" class="hover:text-[#171717]">All Recipes</a>
+            <a href="/cuisines" class="hover:text-[#171717]">By Region</a>
+            <a href="/ingredients" class="hover:text-[#171717]">Glossary</a>
+            <a href="/meal-planner" class="hover:text-[#171717]">Meal Planner</a>
+          </div>
+        </div>
+        <div>
+          <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Tools</p>
+          <div class="flex flex-col gap-3 text-sm text-[#4d4d4d]">
+            <a href="/saved-recipes" class="hover:text-[#171717]">Saved Recipes</a>
+            <a href="/shopping-list" class="hover:text-[#171717]">Shopping List</a>
+            <a href="/search" class="hover:text-[#171717]">Search</a>
+          </div>
+        </div>
+        <div>
+          <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Company</p>
+          <div class="flex flex-col gap-3 text-sm text-[#4d4d4d]">
+            <a href="/about" class="hover:text-[#171717]">About Us</a>
+            <a href="/contact" class="hover:text-[#171717]">Contact Us</a>
+            <a href="/privacy-policy" class="hover:text-[#171717]">Privacy Policy</a>
+            <a href="/terms" class="hover:text-[#171717]">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ─── Scripts ─── -->
+    <script>
+      // ── Theme ──
+      const root = document.documentElement;
+      const themeToggles = document.querySelectorAll<HTMLButtonElement>(".theme-toggle");
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = savedTheme ?? (prefersDark ? "dark" : "light");
+      const updateThemeBtn = () => {
+        const dark = root.dataset.theme === "dark";
+        themeToggles.forEach((b) => {
+          b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+          b.textContent = dark ? "◑" : "◐";
+        });
+      };
+      updateThemeBtn();
+      themeToggles.forEach((b) =>
+        b.addEventListener("click", () => {
+          root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+          localStorage.setItem("theme", root.dataset.theme!);
+          updateThemeBtn();
+        })
+      );
+
+      // ── Mobile menu ──
+      const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+      const menu = document.querySelector<HTMLElement>("#main-menu");
+      toggle?.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!open));
+        toggle.textContent = open ? "☰" : "✕";
+        menu?.classList.toggle("hidden", open);
+      });
+
+      // ── Lazy image fade-in ──
+      document.querySelectorAll<HTMLImageElement>("img[loading='lazy']").forEach((img) => {
+        if (img.complete) { img.classList.add("loaded"); return; }
+        img.addEventListener("load", () => img.classList.add("loaded"));
+      });
+
+      // ── Veg / Non-Veg mode toggle ──
+      const DIET_KEY = "dietToggle";
+      const getDietMode = () => localStorage.getItem(DIET_KEY) ?? "all";
+
+      const updateNavToggle = (mode: string) => {
+        document.querySelectorAll<HTMLButtonElement>(".diet-mode-btn").forEach((btn) => {
+          const active = btn.dataset.diet === mode;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+      };
+
+      const applyGlobalDietFilter = (mode: string) => {
+        // /recipes manages its own filtering
+        if (window.location.pathname === "/recipes") return;
+        document.querySelectorAll<HTMLElement>("[data-diet]:not(button)").forEach((el) => {
+          const diets = (el.dataset.diet ?? "").split(" ");
+          const show = mode === "all" ? true
+            : mode === "veg"     ? diets.includes("veg") || diets.includes("vegan")
+            : mode === "non-veg" ? diets.includes("non-veg")
+            : true;
+          el.style.display = show ? "" : "none";
+        });
+      };
+
+      document.querySelectorAll<HTMLButtonElement>(".diet-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const diet = btn.dataset.diet ?? "all";
+          const next = getDietMode() === diet ? "all" : diet;
+          localStorage.setItem(DIET_KEY, next);
+          updateNavToggle(next);
+          applyGlobalDietFilter(next);
+          window.dispatchEvent(new CustomEvent("dietModeChange", { detail: { mode: next, source: "nav" } }));
+        });
+      });
+
+      // Listen for sidebar → nav sync (e.g. from /recipes page)
+      window.addEventListener("dietModeChange", (e) => {
+        const { mode, source } = (e as CustomEvent).detail;
+        if (source === "nav") return;
+        updateNavToggle(mode);
+      });
+
+      // Apply saved state on load
+      const initDietMode = getDietMode();
+      updateNavToggle(initDietMode);
+      applyGlobalDietFilter(initDietMode);
+    </script>
+  </body>
+</html>
