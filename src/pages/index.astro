@@ -1,13 +1,52 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import RecipeCard from "../components/RecipeCard.astro";
-import { recipes, indianRegions, festivals } from "../data/recipes";
+import { recipes, recipeImage, indianRegions, festivals } from "../data/recipes";
 
-const featured = recipes.filter(r => r.rating && r.rating.average >= 4.7).slice(0, 6);
+const bySlug = (slugs: string[]) => slugs.flatMap((slug) => recipes.find((r) => r.slug === slug) ?? []);
+const featured = bySlug(["butter-chicken", "chicken-tikka-masala", "chicken-biryani", "paneer-butter-masala", "vegetable-samosas", "garlic-naan", "palak-paneer", "mango-lassi", "gulab-jamun"]);
 const quickRecipes = recipes.filter(r => r.prepMinutes + r.cookMinutes <= 30).slice(0, 4);
 const vegRecipes = recipes.filter(r => r.diet.includes("veg") || r.diet.includes("vegan")).slice(0, 3);
+
+const siteEntity = { "@type": "Organization", name: "Recipes of India", url: "https://recipesofindia.com" };
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://recipesofindia.com/#website",
+  name: "Recipes of India",
+  url: "https://recipesofindia.com",
+  description: "Authentic Indian recipes — easy vegetarian, vegan, chicken and dinner ideas organized by region and diet.",
+  publisher: siteEntity,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: "https://recipesofindia.com/search?q={search_term_string}",
+    },
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://recipesofindia.com/#organization",
+  name: "Recipes of India",
+  url: "https://recipesofindia.com",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://recipesofindia.com/og-default.jpg",
+    width: 1200,
+    height: 630,
+  },
+};
 ---
-<Layout title="Authentic Indian Recipes" description="Thousands of authentic Indian recipes — by region, festival and diet. Butter Chicken to Masala Dosa — cook India at home.">
+<Layout
+  title="Authentic Indian Recipes"
+  description="Authentic Indian recipes for every cook — easy vegetarian, vegan, chicken and healthy dinner ideas. Regional, spice-rated, with cook mode."
+  additionalSchemas={[websiteSchema, orgSchema]}
+>
 
   <!-- ─── Hero ─── -->
   <section class="border-b border-[#ebebeb]">
@@ -53,12 +92,12 @@ const vegRecipes = recipes.filter(r => r.diet.includes("veg") || r.diet.includes
       <div class="hidden grid-cols-[1fr_140px] gap-3 lg:grid">
         <img
           class="h-[520px] w-full rounded-[16px] object-cover"
-          src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=85"
+          src={recipeImage("chicken-biryani")}
           alt="Hyderabadi Chicken Biryani"
         />
         <div class="grid gap-3">
-          <img class="h-[254px] w-full rounded-[16px] object-cover" src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?auto=format&fit=crop&w=400&q=85" alt="Palak Paneer" />
-          <img class="h-[254px] w-full rounded-[16px] object-cover" src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=85" alt="Masala Dosa" />
+          <img class="h-[254px] w-full rounded-[16px] object-cover" src={recipeImage("palak-paneer")} alt="Palak Paneer" />
+          <img class="h-[254px] w-full rounded-[16px] object-cover" src={recipeImage("masala-dosa")} alt="Masala Dosa" />
         </div>
       </div>
     </div>
@@ -67,7 +106,7 @@ const vegRecipes = recipes.filter(r => r.diet.includes("veg") || r.diet.includes
   <!-- ─── Stats strip ─── -->
   <section class="border-b border-[#ebebeb]">
     <div class="container-shell grid grid-cols-2 divide-x divide-[#ebebeb] py-6 text-center sm:grid-cols-4">
-      <div class="px-4 py-2"><strong class="text-2xl font-semibold">{recipes.length}+</strong><p class="mt-1 text-xs text-[#8f8f8f]">Authentic recipes</p></div>
+      <div class="px-4 py-2"><strong class="text-2xl font-semibold">{recipes.length}</strong><p class="mt-1 text-xs text-[#8f8f8f]">Authentic recipes</p></div>
       <div class="px-4 py-2"><strong class="text-2xl font-semibold">{indianRegions.length}</strong><p class="mt-1 text-xs text-[#8f8f8f]">Indian regions</p></div>
       <div class="px-4 py-2"><strong class="text-2xl font-semibold">{festivals.length}</strong><p class="mt-1 text-xs text-[#8f8f8f]">Festival hubs</p></div>
       <div class="px-4 py-2"><strong class="text-2xl font-semibold">0</strong><p class="mt-1 text-xs text-[#8f8f8f]">Ads, ever</p></div>
@@ -78,8 +117,8 @@ const vegRecipes = recipes.filter(r => r.diet.includes("veg") || r.diet.includes
   <section class="container-shell py-20">
     <div class="flex items-end justify-between">
       <div>
-        <p class="eyebrow">Highest rated</p>
-        <h2 class="mt-3 text-[32px] font-semibold leading-10 tracking-[-0.04em]">Fan favourites</h2>
+        <p class="eyebrow">New to Indian cooking? Start here</p>
+        <h2 class="mt-3 text-[32px] font-semibold leading-10 tracking-[-0.04em]">Restaurant favorites, at home</h2>
       </div>
       <a class="hidden text-sm underline underline-offset-4 hover:text-[#E8841A] md:block" href="/recipes">View all recipes →</a>
     </div>
@@ -190,6 +229,124 @@ const vegRecipes = recipes.filter(r => r.diet.includes("veg") || r.diet.includes
           <p class="mt-2 text-sm leading-5 text-[#4d4d4d]">{d.desc}</p>
         </a>
       ))}
+    </div>
+  </section>
+
+  <!-- ─── SEO content: category hubs + supporting keywords ─── -->
+  <section class="border-y border-[#ebebeb] py-20">
+    <div class="container-shell">
+
+      <p class="eyebrow">The collection</p>
+      <h2 class="mt-3 text-[32px] font-semibold leading-10 tracking-[-0.04em]">Indian Recipes for Every Cook, Every Day</h2>
+      <p class="mt-4 max-w-3xl text-base leading-7 text-[#4d4d4d]">
+        Whether you're a complete beginner making your first curry or an experienced cook working through India's regional specialities, Recipes of India is built for you. The collection covers every style of authentic Indian cooking: easy vegetarian Indian recipes for weeknights, creamy chicken curries for the weekend, vegan Indian recipes that need no compromise on flavour, and healthy Indian recipes built on a foundation of lentils, spices and vegetables. Every recipe is regionally placed, spice-rated from 1 to 5 chillies, and written to work in a home kitchen anywhere in the world — with ingredient substitutions, Hindi names, and a step-by-step cook mode.
+      </p>
+
+      <!-- Category quick links -->
+      <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          {
+            href: "/recipes?diet=veg",
+            icon: "🟢",
+            title: "Vegetarian Indian Recipes",
+            desc: "Plant-based Indian cooking at its richest — from Punjabi paneer curries to South Indian dosas and Rajasthani dal baati.",
+          },
+          {
+            href: "/recipes?diet=vegan",
+            icon: "🌿",
+            title: "Vegan Indian Recipes",
+            desc: "Fully plant-based dishes — coconut curries, spiced dal, roasted vegetable sides — naturally dairy-free without compromise.",
+          },
+          {
+            href: "/recipes?maxtime=30",
+            icon: "⚡",
+            title: "Easy & Quick Indian Recipes",
+            desc: "Simple Indian recipes ready in 30 minutes or less — perfect for beginners and busy weeknights. Short ingredient lists, full flavour.",
+          },
+          {
+            href: "/recipes?course=main",
+            icon: "🍽️",
+            title: "Indian Dinner Recipes",
+            desc: "Main course curries, biryanis, lentil dishes and rice plates — the best Indian recipes for dinner, any night of the week.",
+          },
+          {
+            href: "/recipes?diet=non-veg",
+            icon: "🍗",
+            title: "Chicken Indian Recipes",
+            desc: "Butter chicken, Hyderabadi biryani, tandoori chicken, kadai chicken — the full range of non-vegetarian Indian classics.",
+          },
+          {
+            href: "/recipes?maxtime=45",
+            icon: "🥘",
+            title: "Healthy Indian Recipes",
+            desc: "Protein-rich dal soups, vegetable-forward sides, grilled tandoori dishes — healthy Indian cooking without sacrificing flavour.",
+          },
+        ].map((cat) => (
+          <a
+            href={cat.href}
+            class="group flex items-start gap-4 rounded-[12px] border border-[#ebebeb] bg-white p-5 transition-all hover:border-[#E8841A] hover:shadow-[0_4px_16px_rgba(232,132,26,.12)]"
+          >
+            <span class="mt-0.5 text-2xl shrink-0" aria-hidden="true">{cat.icon}</span>
+            <div>
+              <h3 class="font-semibold text-[#171717] transition-colors group-hover:text-[#E8841A]">{cat.title}</h3>
+              <p class="mt-1 text-sm leading-5 text-[#4d4d4d]">{cat.desc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Supporting content: keyword-rich subsections -->
+      <div class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div>
+          <h3 class="font-semibold text-[#171717]">Easy Indian Recipes for Beginners</h3>
+          <p class="mt-3 text-sm leading-6 text-[#4d4d4d]">
+            Indian cooking gets simpler once you understand the core techniques: blooming spices in hot oil, building a flavour base with onion and tomato, and balancing heat with dairy or coconut. Easy Indian recipes for beginners — dal tadka, jeera rice, aloo gobi — use a short pantry list and deliver full flavour with minimal effort. Once you have three or four of these simple Indian recipes in rotation, the more involved dishes stop being intimidating. We rate every recipe Easy, Medium or Advanced so you always know what you're getting into.
+          </p>
+          <a href="/recipes?maxtime=30" class="mt-3 inline-flex text-xs font-semibold text-[#E8841A] underline-offset-4 hover:underline">Browse quick recipes →</a>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-[#171717]">Vegetarian & Vegan Indian Recipes</h3>
+          <p class="mt-3 text-sm leading-6 text-[#4d4d4d]">
+            India has the world's richest tradition of vegetarian cooking. Easy vegetarian Indian recipes like paneer butter masala, chana masala and palak paneer are genuinely quick dishes, not compromises. For fully plant-based cooking, vegan Indian recipes — spiced dal soups, coconut vegetable curries, roasted aubergine — are often naturally dairy-free. Tofu Indian recipes are a popular variation throughout the collection: in recipes like paneer tikka and butter masala, pressed and fried tofu absorbs the same marinades with equally satisfying results.
+          </p>
+          <a href="/recipes?diet=vegan" class="mt-3 inline-flex text-xs font-semibold text-[#E8841A] underline-offset-4 hover:underline">Explore vegan recipes →</a>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-[#171717]">Healthy Indian Recipes</h3>
+          <p class="mt-3 text-sm leading-6 text-[#4d4d4d]">
+            Indian home cooking is naturally one of the healthiest cuisines in the world — built on lentils, vegetables and spices with proven anti-inflammatory properties. Healthy Indian recipes in our collection range from protein-rich dal soups and grilled tandoori dishes to flavourful vegetable sides. Cabbage Indian recipes, eggplant Indian recipes and butternut squash Indian recipes show how Indian spicing transforms humble vegetables into deeply satisfying dishes without loading on calories.
+          </p>
+          <a href="/recipes?maxtime=45" class="mt-3 inline-flex text-xs font-semibold text-[#E8841A] underline-offset-4 hover:underline">See healthy picks →</a>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-[#171717]">Indian Recipes for Dinner</h3>
+          <p class="mt-3 text-sm leading-6 text-[#4d4d4d]">
+            The best Indian recipes for dinner balance effort and reward. On a weeknight that might be a 25-minute dal with jeera rice or a quick chicken curry. On a weekend it's slow-cooked biryani, stuffed parathas or a rich makhani. We show prep time and cook time on every recipe so you can judge what fits your evening. The main course filter gathers all our dinner-ready dishes — vegetarian and non-vegetarian — in one place.
+          </p>
+          <a href="/recipes?course=main" class="mt-3 inline-flex text-xs font-semibold text-[#E8841A] underline-offset-4 hover:underline">See dinner recipes →</a>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-[#171717]">Chicken & Protein-Rich Recipes</h3>
+          <p class="mt-3 text-sm leading-6 text-[#4d4d4d]">
+            Chicken Indian recipes — butter chicken, Hyderabadi biryani, tandoori chicken, kadai chicken — are among the most searched and most loved in the collection. Each comes with spice level guidance and suggested side dishes. For meat-free protein, our collection covers tofu-friendly variations on the classics, plus chana masala, rajma and matar paneer — dishes where legumes and paneer carry the same richness and satisfaction.
+          </p>
+          <a href="/recipes?diet=non-veg" class="mt-3 inline-flex text-xs font-semibold text-[#E8841A] underline-offset-4 hover:underline">Browse non-veg recipes →</a>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-[#171717]">Instant Pot, Slow Cooker & Air Fryer Recipes</h3>
+          <p class="mt-3 text-sm leading-6 text-[#4d4d4d]">
+            Modern appliances and Indian flavours are a natural combination. Slow cooker Indian recipes work especially well for dal and chana — the long cook deepens flavour without attention. Instant Pot Indian recipes like rajma, dal makhani and pressure-cooker biryani cut traditional times significantly. Air fryer Indian recipes — crispy samosas, paneer tikka, roasted spiced vegetables — deliver the texture of deep-frying with less oil. Where a recipe works well in a specific appliance, we note it in the tips.
+          </p>
+          <a href="/recipes" class="mt-3 inline-flex text-xs font-semibold text-[#E8841A] underline-offset-4 hover:underline">Browse all recipes →</a>
+        </div>
+
+      </div>
     </div>
   </section>
 

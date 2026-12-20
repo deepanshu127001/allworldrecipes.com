@@ -10,13 +10,25 @@ export function getStaticPaths() {
   }));
 }
 const { region } = Astro.props;
+const cuisineName = region.name.endsWith("Indian") ? region.name : `${region.name} Indian`;
 const regionRecipes = recipes.filter((r) => r.regionSlug === region.slug);
 const fallback = regionRecipes.length ? regionRecipes : recipes.slice(0, 6);
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://recipesofindia.com" },
+    { "@type": "ListItem", position: 2, name: "Indian Cuisines by Region", item: "https://recipesofindia.com/cuisines" },
+    { "@type": "ListItem", position: 3, name: `${cuisineName} Recipes`, item: `https://recipesofindia.com/cuisines/${region.slug}` },
+  ],
+};
 ---
 <Layout
-  title={`${region.name} Recipes`}
-  description={`Explore authentic ${region.name} recipes from ${region.regionName} — ${region.description.slice(0, 120)}`}
+  title={`${cuisineName} Recipes`}
+  description={`Explore authentic ${region.name} recipes — ${region.description.slice(0, 115)}`}
   ogImage={region.image}
+  additionalSchemas={[breadcrumbSchema]}
 >
 
   <!-- Header -->

@@ -1,0 +1,392 @@
+{
+  "aloo-gobi": {
+    "artist": "Monali.mishra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aloo_gobi_matar_ki_sabji.jpg"
+  },
+  "aloo-paratha": {
+    "artist": "Mahi Tatavarty",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Amazing_Aloo_Paratha_and_Lovely_Lassi%22.jpg"
+  },
+  "aloo-tikki": {
+    "artist": "Gitika Gayan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aloo_Tikki_-_Homemade_-_Assam_-_DSC_002.jpg"
+  },
+  "baingan-bharta": {
+    "artist": "Dheerajk88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baigan_Bharta_from_Nagpur.JPG"
+  },
+  "bhindi-masala": {
+    "artist": "Sistak from Toyama-ken, Japan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Daily_Tiffin_Box_-_Vendakai_Poriyal_(4382705546).jpg"
+  },
+  "butter-chicken": {
+    "artist": "Unsplash",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "source": "https://unsplash.com"
+  },
+  "chana-masala": {
+    "artist": "Simon Law (sfllaw) from Montréal, QC, Canada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg"
+  },
+  "chicken-65": {
+    "artist": "Vis M",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_65,_Kerala.jpg"
+  },
+  "chicken-biryani": {
+    "artist": "Dheerajk88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Hyderabadi_Biryani.JPG"
+  },
+  "chicken-chettinad": {
+    "artist": "Thamizhpparithi Maari",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Chettinad.jpg"
+  },
+  "chicken-curry": {
+    "artist": "Deepti135",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Curry_North_Indian_Style.jpg"
+  },
+  "chicken-korma": {
+    "artist": "Miansari66",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_White_Qorma_(Korma).JPG"
+  },
+  "chicken-tikka-masala": {
+    "artist": "Michael Hays",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala_(cropped).jpg"
+  },
+  "chicken-vindaloo": {
+    "artist": "JIP",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lamb_vindaloo_in_Helsinki.jpg"
+  },
+  "chole-bhature": {
+    "artist": "Abhijeet Chandankhede",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chhole_bhature-nagpur-maharashtra-002.jpg"
+  },
+  "coconut-chutney": {
+    "artist": "Mailz2kumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coconut_Chutney_-_Home_Made.JPG"
+  },
+  "cucumber-raita": {
+    "artist": "Benoît Prieur",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Azur_Afghan_(Lyon)_-_ra%C3%AFta.jpg"
+  },
+  "dal-baati-churma": {
+    "artist": "Mahi Tatavarty",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg"
+  },
+  "dal-makhani": {
+    "artist": "Miansari66",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dal_Makhani_(1).JPG"
+  },
+  "dal-tadka": {
+    "artist": "AugustineKajur",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dal_Tadka-Delhi.jpg"
+  },
+  "dhokla": {
+    "artist": "Yakshitha",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhokla_6.jpg"
+  },
+  "egg-curry": {
+    "artist": "https://onlybestrecipes.com/egg-curry-recipeegg-curry-recipe/",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spicy_Anda_Curry.jpg"
+  },
+  "gajar-ka-halwa": {
+    "artist": "Sharvarism",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Delicious_Gajar_Ka_Halwa.jpg"
+  },
+  "garlic-naan": {
+    "artist": "Joy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garlic_naan_1.jpg"
+  },
+  "gatte-ki-sabzi": {
+    "artist": "Kanikatwl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gatte_ki_sabzi_served_with_aamras_and_garlic_chutney.jpg"
+  },
+  "goan-fish-curry": {
+    "artist": "Joegoaukfishcurry2",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Goan_Fish_Curry_Rice_(5905803304).jpg"
+  },
+  "gulab-jamun": {
+    "artist": "Sumit Surai",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food-Gulab-Jamun.jpg"
+  },
+  "haleem": {
+    "artist": "Chandu7299",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haleem_hyderabadi.jpg"
+  },
+  "idli-sambhar": {
+    "artist": "Sutapa Pal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Idli_Sambar-Noida-UP-SP004.jpg"
+  },
+  "jeera-rice": {
+    "artist": "Marajozkee",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeera_rice.jpg"
+  },
+  "kadai-paneer": {
+    "artist": "Yummy O Yummy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer_(15913018051).jpg"
+  },
+  "keema-matar": {
+    "artist": "Fatimahope",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Keema_Matar_Salan.jpg"
+  },
+  "khandvi": {
+    "artist": "Katugoswami21",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Khandvi_Guj.jpg"
+  },
+  "kheer": {
+    "artist": "Mdsmds0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rice_Kheer_or_Rice_Pudding.JPG"
+  },
+  "laal-maas": {
+    "artist": "Satwik Cuttack",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Odia_Mutton_Curry_(Mansha_Tarkari).jpg"
+  },
+  "lamb-rogan-josh": {
+    "artist": "Spice Eats",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rogan_Josh_Kashmiri.jpg"
+  },
+  "lemon-rice": {
+    "artist": "ನಳಪಾಕ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B2%9A%E0%B2%BF%E0%B2%A4%E0%B3%8D%E0%B2%B0%E0%B2%BE%E0%B2%A8%E0%B3%8D%E0%B2%A8.JPG"
+  },
+  "macher-jhol": {
+    "artist": "Rajeeb Dutta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tilapia_macher_jhol-MB26.jpg"
+  },
+  "malai-kofta": {
+    "artist": "Monali.mishra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MalaiKofta.jpg"
+  },
+  "mango-lassi": {
+    "artist": "Ayshamarjana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mango_Lassi.jpg"
+  },
+  "masala-chai": {
+    "artist": "Mihir0699",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garam_Chai.jpg"
+  },
+  "masala-dosa": {
+    "artist": "Unsplash",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "source": "https://unsplash.com"
+  },
+  "matar-paneer": {
+    "artist": "CNEcija12345",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matar_paneer_green_peas.jpg"
+  },
+  "medu-vada": {
+    "artist": "Sumit Surai",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food-Vada-1.jpg"
+  },
+  "mint-chutney": {
+    "artist": "Siddhantsahni28",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3_Way_Chutney.JPG"
+  },
+  "misal-pav": {
+    "artist": "Dheerajk88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Misal_Pav_from_Maharashtra.JPG"
+  },
+  "onion-pakora": {
+    "artist": "Adityakerkar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kanda_Bhaji.JPG"
+  },
+  "palak-paneer": {
+    "artist": "Lopanayak",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Palakpaneer_Rayagada_Odisha_0009.jpg"
+  },
+  "paneer-butter-masala": {
+    "artist": "Gpkp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paneer_Butter_Masala_(2026).jpg"
+  },
+  "paneer-tikka": {
+    "artist": "SuVaM Epicure",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bawarchi_Paneer_Tikka.jpg"
+  },
+  "pav-bhaji": {
+    "artist": "Nundhaa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pav_Bhaji_at_Home.JPG"
+  },
+  "poha": {
+    "artist": "ampersandyslexia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cooked_Poha.jpg"
+  },
+  "rajma-masala": {
+    "artist": "Scott Veg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rajma_Red_Kidney_Bean_dish_India.jpg"
+  },
+  "rasam": {
+    "artist": "Miansari66",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Rasam_Hot.JPG"
+  },
+  "rasgulla": {
+    "artist": "Charles Haynes",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rasagulla_pot.jpg"
+  },
+  "roti": {
+    "artist": "KittyKaht from Hong Kong, Hong Kong",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2_Chapati_warm_and_ready_to_be_eaten.jpg"
+  },
+  "saag-chicken": {
+    "artist": "pelican from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_spinach_curry_(2518044089).jpg"
+  },
+  "seekh-kebab": {
+    "artist": "Sumitmalhotra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seekh_Kebabs_on_Fire.JPG"
+  },
+  "tamarind-chutney": {
+    "artist": "Tim Sackton from Somerville, MA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Papadum_Chutneys_-79_366-_(6852396136).jpg"
+  },
+  "tandoori-chicken": {
+    "artist": "Sumit Surai",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food-Tandoori-Chicken-3.jpg"
+  },
+  "thepla": {
+    "artist": "Rocky231293",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thepla_main.jpg"
+  },
+  "upma": {
+    "artist": "Upendra Kanda",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_delicious_upma_(6005013773).jpg"
+  },
+  "vada-pav": {
+    "artist": "Mahi Tatavarty",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Vaulting_Vadapav%22.jpg"
+  },
+  "vegetable-biryani": {
+    "artist": "Monali.mishra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegetable_Biryani_%26_Pomegranate_Raita.jpg"
+  },
+  "vegetable-samosas": {
+    "artist": "Unsplash",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "source": "https://unsplash.com"
+  }
+}

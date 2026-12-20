@@ -1,3 +1,6 @@
+import { addUSMeasures } from "../utils/measurements";
+import { catalogueRecipes } from "./catalogue";
+
 export type DietTag = "veg" | "non-veg" | "vegan" | "jain" | "gluten-free";
 export type CourseType = "breakfast" | "main" | "side" | "snack" | "dessert" | "drink";
 
@@ -31,7 +34,7 @@ export type Recipe = {
   substitutions?: { ingredient: string; alternative: string; note: string }[];
 };
 
-export const recipes: Recipe[] = [
+const classicRecipes: Recipe[] = [
   {
     slug: "paneer-butter-masala",
     title: "Paneer Butter Masala",
@@ -74,10 +77,6 @@ export const recipes: Recipe[] = [
       "Fry the paneer cubes lightly in butter before adding to the gravy — they hold their shape better.",
       "Kashmiri chilli powder gives the deep red colour without excessive heat.",
       "Soak cashews for 15 minutes before blending for a silkier sauce.",
-    ],
-    faqs: [
-      { q: "Can I make this vegan?", a: "Yes — replace butter with oil, paneer with firm tofu, and cream with coconut cream." },
-      { q: "Can I make the gravy ahead?", a: "The tomato-cashew gravy keeps in the fridge for 3 days. Add paneer and cream only when reheating." },
     ],
     substitutions: [
       { ingredient: "Paneer", alternative: "Firm tofu", note: "Press and cube the tofu, then fry until golden." },
@@ -174,7 +173,6 @@ export const recipes: Recipe[] = [
     ],
     faqs: [
       { q: "What dal can I use?", a: "Toor dal is traditional for tadka. Chana dal or masoor dal also work — chana stays firmer, masoor cooks faster." },
-      { q: "Can I make it vegan?", a: "Yes — swap ghee for mustard oil or refined oil. The result is slightly different but equally delicious." },
     ],
   },
   {
@@ -218,7 +216,6 @@ export const recipes: Recipe[] = [
     ],
     faqs: [
       { q: "Can I use frozen spinach?", a: "Yes — thaw, squeeze out excess water, and blend. Skip the blanching step." },
-      { q: "How do I make it vegan?", a: "Replace paneer with firm tofu (pressed and fried), and cream with cashew cream." },
     ],
   },
   {
@@ -266,7 +263,6 @@ export const recipes: Recipe[] = [
     ],
     faqs: [
       { q: "What is dum cooking?", a: "Dum means 'breath' — the pot is sealed and cooked on very low heat so everything cooks in its own steam and the flavours meld together." },
-      { q: "Can I make vegetable biryani?", a: "Yes — replace chicken with 600g mixed vegetables (potato, carrot, peas, cauliflower). No marination wait needed; cook vegetables partially before layering." },
     ],
   },
   {
@@ -526,10 +522,6 @@ export const recipes: Recipe[] = [
       "Adding ajwain to the dough is traditional and aids digestion.",
       "Samosa pastry should be stiffer than chapati dough — this gives the flaky texture.",
     ],
-    faqs: [
-      { q: "Can I bake samosas instead of frying?", a: "Yes — brush with oil and bake at 200°C for 25 minutes, flipping halfway. They are drier but still good." },
-      { q: "Can I freeze samosas?", a: "Freeze them raw after shaping. Deep-fry directly from frozen, adding 3–4 minutes to the frying time." },
-    ],
   },
   {
     slug: "tandoori-chicken",
@@ -660,7 +652,6 @@ export const recipes: Recipe[] = [
     ],
     faqs: [
       { q: "What vegetables go into bhaji?", a: "Any soft vegetable works: potato is the base, then peas, cauliflower, capsicum, carrot, beans. Street versions often use whatever is seasonal." },
-      { q: "Can I make it vegan?", a: "Replace butter with vegan butter or oil, and use vegan dinner rolls. It is still very good." },
     ],
   },
   {
@@ -714,15 +705,25 @@ export const recipes: Recipe[] = [
   },
 ];
 
-export const indianRegions = [
+export const recipeImage = (slug: string) => `/images/recipes/${slug}.webp`;
+
+/** Every recipe, with its local photo and US measurements added to the written steps and tips. */
+export const recipes: Recipe[] = [...classicRecipes, ...catalogueRecipes].map((recipe) => ({
+  ...recipe,
+  image: recipeImage(recipe.slug),
+  steps: recipe.steps.map((step) => ({ ...step, instruction: addUSMeasures(step.instruction) })),
+  tips: recipe.tips?.map(addUSMeasures),
+  faqs: recipe.faqs?.map(({ q, a }) => ({ q, a: addUSMeasures(a) })),
+}));
+
+const regions = [
   {
     slug: "punjabi",
     name: "Punjabi",
     regionName: "Punjab & North India",
     description: "Rich, buttery curries, tandoor cooking, and the world-famous trio of butter chicken, dal makhani and saag. Punjab is India's breadbasket and its most exported cuisine.",
     signatureDishes: ["Butter Chicken", "Dal Makhani", "Sarson da Saag", "Amritsari Kulcha"],
-    image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85",
-    recipeCount: 7,
+    image: recipeImage("butter-chicken"),
   },
   {
     slug: "south-indian",
@@ -730,8 +731,7 @@ export const indianRegions = [
     regionName: "Tamil Nadu, Karnataka, Kerala, Andhra Pradesh",
     description: "Fermented batters, coconut, tamarind and curry leaves define a cuisine built on rice, lentils and the brightest spicing in India.",
     signatureDishes: ["Masala Dosa", "Idli Sambar", "Rasam", "Avial", "Chettinad Chicken"],
-    image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=85",
-    recipeCount: 5,
+    image: recipeImage("masala-dosa"),
   },
   {
     slug: "maharashtrian",
@@ -739,8 +739,7 @@ export const indianRegions = [
     regionName: "Maharashtra (Mumbai, Pune)",
     description: "Street food capital of India. Pav bhaji, vada pav and misal pav sit alongside complex coastal curries and the lighter Konkan kitchen.",
     signatureDishes: ["Pav Bhaji", "Vada Pav", "Misal Pav", "Puran Poli"],
-    image: "https://images.unsplash.com/photo-1626776876729-bab4369a5a5a?auto=format&fit=crop&w=900&q=85",
-    recipeCount: 3,
+    image: recipeImage("pav-bhaji"),
   },
   {
     slug: "hyderabadi",
@@ -748,8 +747,7 @@ export const indianRegions = [
     regionName: "Telangana & Andhra Pradesh",
     description: "The royal kitchen of the Nizams brought dum biryani, haleem and double ka meetha to the world. Hyderabadi food is rich, layered and ceremonial.",
     signatureDishes: ["Hyderabadi Biryani", "Haleem", "Nihari", "Double Ka Meetha"],
-    image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=85",
-    recipeCount: 2,
+    image: recipeImage("chicken-biryani"),
   },
   {
     slug: "bengali",
@@ -757,8 +755,7 @@ export const indianRegions = [
     regionName: "West Bengal & Bangladesh",
     description: "Mustard oil, panch phoron and the finest fish curries in India, balanced with delicate sweets like rasgulla and sandesh that have no equal.",
     signatureDishes: ["Macher Jhol", "Chingri Malai Curry", "Rasgulla", "Mishti Doi"],
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85",
-    recipeCount: 2,
+    image: recipeImage("rasgulla"),
   },
   {
     slug: "gujarati",
@@ -766,8 +763,7 @@ export const indianRegions = [
     regionName: "Gujarat",
     description: "India's great vegetarian cuisine — sweet, salty, spicy and sour in every dish. Dhokla, thepla and undhiyu are known for their nuanced balance.",
     signatureDishes: ["Dhokla", "Thepla", "Undhiyu", "Khandvi", "Fafda"],
-    image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=85",
-    recipeCount: 2,
+    image: recipeImage("dhokla"),
   },
   {
     slug: "rajasthani",
@@ -775,8 +771,7 @@ export const indianRegions = [
     regionName: "Rajasthan",
     description: "Born from desert survival — preserved and dried ingredients, lentil-heavy dishes and spectacular sweets. Dal baati churma is the region's crown jewel.",
     signatureDishes: ["Dal Baati Churma", "Laal Maas", "Gatte ki Sabzi", "Ker Sangri"],
-    image: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=900&q=85",
-    recipeCount: 2,
+    image: recipeImage("dal-baati-churma"),
   },
   {
     slug: "north-indian",
@@ -784,10 +779,22 @@ export const indianRegions = [
     regionName: "UP, Bihar, Uttarakhand, Delhi",
     description: "The heartland of Mughlai cuisine — bread, slow-cooked gravies, korma and kebabs, alongside the simpler everyday cooking of UP's dal-roti-sabzi tradition.",
     signatureDishes: ["Lucknowi Biryani", "Korma", "Shahi Paneer", "Bhatura"],
-    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85",
-    recipeCount: 5,
+    image: recipeImage("chicken-tikka-masala"),
+  },
+  {
+    slug: "goan",
+    name: "Goan",
+    regionName: "Goa & the Konkan Coast",
+    description: "Coconut, fresh seafood, vinegar and dried red chillies, shaped by 450 years of Portuguese influence. Vindaloo is its most famous export.",
+    signatureDishes: ["Vindaloo", "Goan Fish Curry", "Xacuti", "Bebinca"],
+    image: recipeImage("goan-fish-curry"),
   },
 ];
+
+export const indianRegions = regions.map((region) => ({
+  ...region,
+  recipeCount: recipes.filter((recipe) => recipe.regionSlug === region.slug).length,
+}));
 
 export const festivals = [
   {

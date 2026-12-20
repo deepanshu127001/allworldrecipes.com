@@ -1,0 +1,11 @@
+# HTTP response headers (Netlify / Cloudflare Pages format)
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+
+# Astro's build assets have hashed filenames, so they can be cached for a year
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

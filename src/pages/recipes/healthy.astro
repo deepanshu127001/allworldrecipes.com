@@ -2,5 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import RecipeCard from "../../components/RecipeCard.astro";
 import { recipes } from "../../data/recipes";
+const healthy = ["dal-tadka", "chana-masala", "rajma-masala", "tandoori-chicken", "idli-sambhar", "poha", "rasam", "macher-jhol", "baingan-bharta", "bhindi-masala", "dhokla", "cucumber-raita", "saag-chicken", "roti"];
+const items = recipes.filter((r) => healthy.includes(r.slug));
 ---
-<Layout title="Healthy recipes"><section class="container-shell py-12"><p class="eyebrow">Everyday balance</p><h1 class="mt-3 text-[44px] font-semibold tracking-[-0.05em]">Healthy recipes</h1><div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{recipes.slice(0,4).map((recipe)=><RecipeCard recipe={recipe}/>)}</div></section></Layout>
+<Layout title="Healthy recipes"><section class="container-shell py-12"><p class="eyebrow">Everyday balance</p><h1 class="mt-3 text-[44px] font-semibold tracking-[-0.05em]">Healthy recipes</h1><div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{items.map((recipe)=><RecipeCard recipe={recipe}/>)}</div></section></Layout>

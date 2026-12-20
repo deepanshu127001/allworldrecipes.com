@@ -59,7 +59,7 @@ const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     </div>
   </section>
 
-  <script define:vars={{ recipeData: recipes }}>
+  <script define:vars={{ recipeData: recipes.map(({ slug, title, course, prepMinutes, cookMinutes, ingredients }) => ({ slug, title, course, prepMinutes, cookMinutes, ingredients })) }}>
     function getForCourse(course) {
       const pool = recipeData.filter((r) => r.course === course || (course === "side" && (r.course === "side" || r.course === "main")));
       return pool[Math.floor(Math.random() * pool.length)];

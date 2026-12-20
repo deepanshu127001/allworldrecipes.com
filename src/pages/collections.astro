@@ -10,7 +10,7 @@ import { recipes } from "../data/recipes";
     <div class="mt-8 grid gap-5 md:grid-cols-3">
       {[
         ["30-minute dinners", recipes.filter((r) => r.prepMinutes + r.cookMinutes <= 30)],
-        ["Vegetarian table", recipes.filter((r) => r.diet.includes("Vegetarian"))],
+        ["Vegetarian table", recipes.filter((r) => r.diet.includes("veg"))],
         ["Weekend favorites", recipes.filter((r) => r.difficulty !== "Easy")],
       ].map(([title, items]) => (
         <section class="rounded-[12px] border border-[#ebebeb] bg-white p-5">

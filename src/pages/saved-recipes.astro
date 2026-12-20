@@ -17,7 +17,7 @@ import { recipes } from "../data/recipes";
     <div id="saved-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
   </section>
 
-  <script define:vars={{ recipeData: recipes }}>
+  <script define:vars={{ recipeData: recipes.map(({ slug, title, region, diet, image, prepMinutes, cookMinutes }) => ({ slug, title, region, diet, image, prepMinutes, cookMinutes })) }}>
     const grid  = document.querySelector("#saved-grid");
     const empty = document.querySelector("#saved-empty");
     const slugs = JSON.parse(localStorage.getItem("savedRecipes") ?? "[]");

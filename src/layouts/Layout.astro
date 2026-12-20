@@ -5,15 +5,18 @@ interface Props {
   description?: string;
   ogImage?: string;
   recipeJsonLd?: object;
+  additionalSchemas?: object[];
 }
 const {
   title,
-  description = "Thousands of authentic Indian recipes, organized by region, occasion and diet. Butter Chicken to Masala Dosa — cook India at home.",
+  description = "Authentic Indian recipes — easy vegetarian, vegan, chicken and dinner ideas organized by region and diet. Regional, spice-rated, with cook mode.",
   ogImage,
   recipeJsonLd,
+  additionalSchemas = [],
 } = Astro.props;
 const canonicalUrl = `https://recipesofindia.com${Astro.url.pathname}`;
-const resolvedOg = ogImage ?? "https://recipesofindia.com/og-default.jpg";
+const resolvedOg = new URL(ogImage ?? "/og-default.jpg", "https://recipesofindia.com").href;
+const fullTitle = `${title} — Recipes of India`;
 ---
 <!doctype html>
 <html lang="en">
@@ -24,15 +27,20 @@ const resolvedOg = ogImage ?? "https://recipesofindia.com/og-default.jpg";
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} — Recipes of India</title>
+    <title>{fullTitle}</title>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={`${title} — Recipes of India`} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={resolvedOg} />
+    <meta property="og:site_name" content="Recipes of India" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOg} />
 
     <!-- Fonts: Geist from Vercel CDN (open-source) -->
@@ -50,6 +58,9 @@ const resolvedOg = ogImage ?? "https://recipesofindia.com/og-default.jpg";
     {recipeJsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(recipeJsonLd)} />
     )}
+    {additionalSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body class="bg-[#fafafa] text-[#171717] antialiased">
 
@@ -107,7 +118,7 @@ const resolvedOg = ogImage ?? "https://recipesofindia.com/og-default.jpg";
       <div class="container-shell grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <a href="/" class="font-semibold text-[#171717]">Recipes of India</a>
-          <p class="mt-3 max-w-xs text-sm leading-6 text-[#4d4d4d]">Thousands of authentic Indian recipes — by region, festival and diet. Cooked with love, explained clearly.</p>
+          <p class="mt-3 max-w-xs text-sm leading-6 text-[#4d4d4d]">Authentic Indian recipes — by region, festival and diet. Cooked with love, explained clearly.</p>
           <p class="mt-4 text-xs text-[#8f8f8f]">© 2026 Recipes of India</p>
         </div>
         <div>

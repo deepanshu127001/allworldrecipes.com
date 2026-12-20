@@ -6,10 +6,23 @@ import { recipes, indianRegions } from "../data/recipes";
 const vegCount = recipes.filter(r => r.diet.includes("veg")).length;
 const nonVegCount = recipes.filter(r => r.diet.includes("non-veg")).length;
 const veganCount = recipes.filter(r => r.diet.includes("vegan")).length;
-const courses = ["breakfast", "main", "side", "snack", "dessert"];
+const courses = ["breakfast", "main", "side", "snack", "dessert", "drink"];
 const diets = ["veg", "vegan", "non-veg", "jain", "gluten-free"];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://recipesofindia.com" },
+    { "@type": "ListItem", position: 2, name: "Indian Recipes", item: "https://recipesofindia.com/recipes" },
+  ],
+};
 ---
-<Layout title="All Recipes" description="Browse all Indian recipes — filter by region, diet, course, spice level and cooking time.">
+<Layout
+  title="Browse Indian Recipes"
+  description="Browse authentic Indian recipes — filter by region, diet, spice level and time. Easy vegetarian, vegan, chicken, healthy dinner ideas and more."
+  additionalSchemas={[breadcrumbSchema]}
+>
 
   <div class="container-shell py-10">
     <div class="mb-8">
@@ -121,7 +134,7 @@ const diets = ["veg", "vegan", "non-veg", "jain", "gluten-free"];
 
 <script>
   const state: Record<string, string> = {
-    region: "all", diet: "all", course: "all", maxtime: "all", spice: "all", search: "",
+    region: "all", diet: "all", course: "all", maxtime: "all", spice: "all", festival: "all", search: "",
   };
 
   const cards = Array.from(document.querySelectorAll<HTMLElement>(".recipe-card"));
@@ -134,14 +147,15 @@ const diets = ["veg", "vegan", "non-veg", "jain", "gluten-free"];
     const course = card.dataset.course ?? "";
     const time   = parseInt(card.dataset.time ?? "0", 10);
     const spice  = parseInt(card.dataset.spice ?? "5", 10);
-    const title  = card.dataset.title ?? "";
+    const text   = `${card.dataset.title ?? ""} ${card.dataset.search ?? ""}`;
 
     if (state.region !== "all" && region !== state.region) return false;
     if (state.diet !== "all" && !diet.split(" ").includes(state.diet)) return false;
     if (state.course !== "all" && course !== state.course) return false;
     if (state.maxtime !== "all" && time > parseInt(state.maxtime, 10)) return false;
     if (state.spice !== "all" && spice > parseInt(state.spice, 10)) return false;
-    if (state.search && !title.includes(state.search.toLowerCase())) return false;
+    if (state.festival !== "all" && !(card.dataset.festival ?? "").split(" ").includes(state.festival)) return false;
+    if (state.search && !text.includes(state.search.toLowerCase())) return false;
     return true;
   }
 
@@ -204,7 +218,7 @@ const diets = ["veg", "vegan", "non-veg", "jain", "gluten-free"];
 
   // Pre-select from URL params (overrides localStorage)
   const params = new URLSearchParams(window.location.search);
-  ["diet", "region", "course", "maxtime", "spice"].forEach((key) => {
+  ["diet", "region", "course", "maxtime", "spice", "festival"].forEach((key) => {
     const val = params.get(key);
     if (val) {
       state[key] = val;

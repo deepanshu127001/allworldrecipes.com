@@ -128,7 +128,7 @@ img { display: block; max-width: 100%; }
 /* ─── Spice level chillies ─── */
 .chilli { display: inline-block; }
 .chilli-filled  { color: #E8841A; }
-.chilli-empty   { color: #d1d5db; }
+.chilli-empty   { filter: grayscale(1); opacity: 0.25; }
 
 /* ─── Cook mode dialog ─── */
 .cook-mode-overlay {

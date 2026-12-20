@@ -1,8 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { indianRegions } from "../data/recipes";
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://recipesofindia.com" },
+    { "@type": "ListItem", position: 2, name: "Indian Cuisines by Region", item: "https://recipesofindia.com/cuisines" },
+  ],
+};
 ---
-<Layout title="Indian Regions & Cuisines" description="Explore Indian cooking by region — from Punjabi dhabas to South Indian tiffin to Hyderabadi royal kitchens.">
+<Layout
+  title="Indian Cuisines by Region"
+  description="Explore 9 Indian regional cuisines — Punjabi, South Indian, Rajasthani, Bengali and more. Discover the signature dishes and flavours of each region."
+  additionalSchemas={[breadcrumbSchema]}
+>
 
   <section class="border-b border-[#ebebeb] bg-white">
     <div class="container-shell py-14">
@@ -26,7 +39,7 @@ import { indianRegions } from "../data/recipes";
           <img
             class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             src={region.image}
-            alt=""
+            alt={`${region.name} Indian cuisine`}
             loading="lazy"
           />
           <div class="p-5">

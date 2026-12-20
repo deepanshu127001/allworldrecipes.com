@@ -6,7 +6,7 @@ const q = Astro.url.searchParams.get("q")?.trim() ?? "";
 ---
 <Layout
   title={q ? `Search: ${q}` : "Search Recipes"}
-  description="Search thousands of Indian recipes by name, ingredient, region or diet."
+  description="Search Indian recipes by name, ingredient, region or diet."
 >
 
   <section class="border-b border-[#ebebeb] bg-white">
@@ -63,6 +63,7 @@ const q = Astro.url.searchParams.get("q")?.trim() ?? "";
         if (!q) return true;
         const hay = [
           card.dataset.title ?? "",
+          card.dataset.search ?? "",
           card.dataset.region ?? "",
           card.dataset.diet ?? "",
           card.dataset.course ?? "",
