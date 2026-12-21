@@ -1,4 +1,4 @@
-import { addUSMeasures, toUS } from "../utils/measurements";
+import { addUSMeasures } from "../utils/measurements";
 import { catalogueFaqs } from "./catalogue";
 import type { CatalogueFaq, KeepFamily } from "./catalogue/types";
 import type { Recipe } from "./recipes";
@@ -6,7 +6,7 @@ import type { Recipe } from "./recipes";
 export type Faq = {
   q: string;
   a: string;
-  /** Optional numbered list shown after the answer text. */
+  /** Optional bulleted list shown after the answer text. */
   list?: string[];
 };
 
@@ -24,12 +24,12 @@ type FaqNotes = {
   freeze: string;
   reheat: string;
   healthier: string;
-  vegetarianVegan: string;
-  equipment: string;
+  vegetarianVegan?: string;
+  equipment?: string;
   doneness: string;
   serveWith: string;
-  spiceAdjust: string;
-  lessSpicy: string;
+  spiceAdjust?: string;
+  lessSpicy?: string;
   mistakes: string;
   beginner: string;
   scaling: string;
@@ -405,129 +405,62 @@ const keeping: Record<KeepFamily, Keeping> = {
   },
 };
 
-function fromCatalogue(recipe: Recipe, faq: CatalogueFaq): FaqNotes {
-  const equipment = recipe.equipment ?? [];
-  const list = equipment.length > 1 ? `${equipment.slice(0, -1).join(", ")} and ${equipment.at(-1)}` : equipment[0];
-  return {
-    ...keeping[faq.keeps],
-    alsoNeed: "",
-    vegetarianVegan: "It is already vegetarian and vegan as written.",
-    equipment: `You need the following: ${list}.`,
-    spiceAdjust: "It has no chilli heat, but you can adjust the aromatic spices to taste.",
-    lessSpicy: "It contains no chilli, so there is nothing to reduce.",
-    ...faq,
-  };
+function fromCatalogue(faq: CatalogueFaq): FaqNotes {
+  // No stock answers here: a question is only shown when this dish has something specific to say.
+  return { ...keeping[faq.keeps], alsoNeed: "", ...faq };
 }
 
 function getNotes(recipe: Recipe): FaqNotes | undefined {
   const faq = catalogueFaqs[recipe.slug];
-  return faq ? fromCatalogue(recipe, faq) : notes[recipe.slug];
+  return faq ? fromCatalogue(faq) : notes[recipe.slug];
 }
 
 const spiceLabels = ["", "very mild", "mild", "medium", "hot", "very hot"];
 
-const formatMinutes = (minutes: number) => {
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  if (!hours) return `${rest} minutes`;
-  return `${hours} hour${hours > 1 ? "s" : ""}${rest ? ` ${rest} minutes` : ""}`;
-};
-
-const formatIngredient = ({ name, quantity, unit, note }: Recipe["ingredients"][number]) =>
-  `${name} – ${quantity}${unit === "whole" ? "" : ` ${unit}`}${toUS(quantity, unit) && ` (${toUS(quantity, unit)})`}${note ? `, ${note}` : ""}`;
-
 const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
 
-/** The standard recipe questions, followed by any extra questions on the recipe itself. */
+/**
+ * Dish-specific questions, each naming the dish. Questions that only repeat the recipe card
+ * (steps, ingredients, time, servings) are left out because the page already shows that.
+ */
 export function getRecipeFaqs(recipe: Recipe): Faq[] {
   const n = getNotes(recipe);
-  const { title, prepMinutes, cookMinutes, servings, spiceLevel, difficulty } = recipe;
+  const { title, spiceLevel, difficulty } = recipe;
 
-  const faqs: Faq[] = [
-    {
-      q: "How do I make this recipe?",
-      a: `To make ${title}, follow these ${recipe.steps.length} steps:`,
-      list: recipe.steps.map((s) => s.instruction),
-    },
-    {
-      q: "What ingredients are required for this recipe?",
-      a: join(
-        `For ${servings} servings of ${title} you need: ${recipe.ingredients.map(formatIngredient).join("; ")}.`,
-        n?.alsoNeed && `You will also need ${n.alsoNeed}.`,
-      ),
-    },
-    {
-      q: "How long does it take to prepare and cook?",
-      a: join(
-        `${title} takes about ${formatMinutes(prepMinutes + cookMinutes)}: ${formatMinutes(prepMinutes)} to prepare and ${cookMinutes ? `${formatMinutes(cookMinutes)} to cook` : "no cooking"}.`,
-        n?.timeNote,
-      ),
-    },
-    {
-      q: "How many servings does this recipe make?",
-      a: join(`This ${title} recipe makes ${servings} servings.`, n?.yieldNote),
-    },
-    // Recipes without hand-written notes show only the questions the data can answer.
-    ...(n
-      ? [
-          { q: "Can I substitute any ingredients?", a: n.substitute },
-          { q: "Can I prepare this recipe in advance?", a: n.advance },
-          { q: "How should I store leftovers?", a: n.store },
-          { q: "How long does this recipe last in the refrigerator?", a: n.fridge },
-          { q: "Can I freeze this recipe?", a: n.freeze },
-          { q: "How do I reheat this dish?", a: n.reheat },
-          { q: "Can I make this recipe healthier?", a: n.healthier },
-          { q: "Can I make this recipe vegetarian or vegan?", a: n.vegetarianVegan },
-          { q: "What kitchen equipment is needed?", a: n.equipment },
-          { q: "How do I know when the dish is fully cooked?", a: n.doneness },
-          { q: "What can I serve with this recipe?", a: n.serveWith },
-          {
-            q: "Can I adjust the spice level?",
-            a: `${title} is rated ${spiceLevel} out of 5 (${spiceLabels[spiceLevel]}). ${n.spiceAdjust}`,
-          },
-          { q: "How can I make this recipe less spicy?", a: n.lessSpicy },
-          { q: "What are the common mistakes to avoid?", a: n.mistakes },
-        ]
-      : []),
-    {
-      q: "Is this recipe suitable for beginners?",
-      a: join(
+  const faqs: (Faq | "" | false | undefined)[] = n
+    ? [
+        n.timeNote && { q: `Does ${title} need soaking or marinating time?`, a: n.timeNote },
+        { q: `What can I substitute in ${title}?`, a: n.substitute },
+        { q: `Can I make ${title} ahead of time?`, a: n.advance },
         {
-          Easy: `Yes. ${title} is rated easy.`,
-          Medium: `Yes, with a little care. ${title} is rated medium difficulty.`,
-          Advanced: `It is better suited to cooks with some experience, as ${title} is rated advanced.`,
-        }[difficulty],
-        n?.beginner,
-      ),
-    },
-    {
-      q: "Can I double or reduce the recipe quantities?",
-      a: join(
-        "Yes. Use the plus and minus buttons beside the ingredients to scale the quantities.",
-        n?.scaling,
-      ),
-    },
+          q: `How do I store and reheat ${title}?`,
+          a: `Here is how to keep ${title}:`,
+          list: [`Storing: ${n.store}`, `In the fridge: ${n.fridge}`, `Freezing: ${n.freeze}`, `Reheating: ${n.reheat}`],
+        },
+        { q: `How can I make ${title} healthier?`, a: n.healthier },
+        n.vegetarianVegan && { q: `Can I make ${title} vegetarian or vegan?`, a: n.vegetarianVegan },
+        n.equipment && { q: `What equipment do I need for ${title}?`, a: n.equipment },
+        { q: `How do I know when ${title} is done?`, a: n.doneness },
+        { q: `What goes well with ${title}?`, a: n.serveWith },
+        (n.spiceAdjust || n.lessSpicy) && {
+          q: `How do I adjust the spice level in ${title}?`,
+          a: join(`It is rated ${spiceLevel} out of 5 (${spiceLabels[spiceLevel]}).`, n.spiceAdjust, n.lessSpicy),
+        },
+        { q: `What mistakes should I avoid when making ${title}?`, a: n.mistakes },
+        {
+          q: `Is ${title} easy for beginners?`,
+          a: join(
+            { Easy: "Yes, it is rated easy.", Medium: "Yes, with a little care. It is rated medium difficulty.", Advanced: "It suits cooks with some experience, as it is rated advanced." }[difficulty],
+            n.beginner,
+          ),
+        },
+        n.scaling && { q: `Can I make a bigger batch of ${title}?`, a: n.scaling },
+        n.yieldNote && { q: `How much does this ${title} recipe make?`, a: n.yieldNote },
+      ]
+    : [];
+
+  return [
+    ...faqs.filter((f): f is Faq => Boolean(f)).map((faq) => ({ ...faq, a: addUSMeasures(faq.a), list: faq.list?.map(addUSMeasures) })),
+    ...(recipe.faqs ?? []),
   ];
-
-  return [...faqs.map((faq) => ({ ...faq, a: addUSMeasures(faq.a) })), ...(recipe.faqs ?? [])];
-}
-
-const escapeHtml = (text: string) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-export function buildFaqSchema(faqs: Faq[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map(({ q, a, list }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          `<p>${escapeHtml(a)}</p>` +
-          (list ? `<ol>${list.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>` : ""),
-      },
-    })),
-  };
 }

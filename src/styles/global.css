@@ -233,3 +233,15 @@ html[data-theme="dark"] .log-success { background: #052e16; color: #4ade80; bord
 html[data-theme="dark"] .log-error   { background: #450a0a; color: #f87171; border-color: #991b1b; }
 html[data-theme="dark"] .log-warning { background: #1c0d02; color: #fbbf24; border-color: #92400e; }
 html[data-theme="dark"] .log-info    { background: #0f172a; color: #93c5fd; border-color: #1e40af; }
+
+/* ─── Animated recipe steps ─── */
+.step-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #FEF3E2;
+}
+html[data-theme="dark"] .step-visual svg { background: #3b3026; }
+/* Cook mode already shows the full instruction below the animation */
+#cook-visual figcaption { display: none; }

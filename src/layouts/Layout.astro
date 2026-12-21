@@ -6,6 +6,7 @@ interface Props {
   ogImage?: string;
   recipeJsonLd?: object;
   additionalSchemas?: object[];
+  noindex?: boolean;
 }
 const {
   title,
@@ -13,24 +14,37 @@ const {
   ogImage,
   recipeJsonLd,
   additionalSchemas = [],
+  noindex = false,
 } = Astro.props;
-const canonicalUrl = `https://recipesofindia.com${Astro.url.pathname}`;
-const resolvedOg = new URL(ogImage ?? "/og-default.jpg", "https://recipesofindia.com").href;
-const fullTitle = `${title} — Recipes of India`;
+const canonicalUrl = `https://therecipesofindia.com${Astro.url.pathname}`;
+const resolvedOg = new URL(ogImage ?? "/og-default.jpg", "https://therecipesofindia.com").href;
+const fullTitle = `${title} — The Recipes of India`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Apply the saved theme before first paint to avoid a light-mode flash on navigation -->
+    <script is:inline>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="shortcut icon" href="/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <meta name="apple-mobile-web-app-title" content="Recipes" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href="/site.webmanifest?v=2" />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
 
@@ -40,7 +54,7 @@ const fullTitle = `${title} — Recipes of India`;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={resolvedOg} />
-    <meta property="og:site_name" content="Recipes of India" />
+    <meta property="og:site_name" content="The Recipes of India" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -74,9 +88,9 @@ const fullTitle = `${title} — Recipes of India`;
       <nav class="container-shell flex h-16 items-center justify-between gap-4" aria-label="Main navigation">
 
         <!-- Logo -->
-        <a href="/" class="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight" aria-label="Recipes of India — home">
-          <span class="grid size-8 place-items-center rounded-full bg-[#171717] text-xs text-white select-none" aria-hidden="true">RI</span>
-          <span class="hidden sm:inline">Recipes of India</span>
+        <a href="/" class="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight" aria-label="The Recipes of India — home">
+          <span class="grid size-8 place-items-center rounded-full bg-[#171717] text-xs text-white select-none" aria-hidden="true">TRI</span>
+          <span class="hidden sm:inline">The Recipes of India</span>
         </a>
 
         <!-- Nav links (desktop: inline; mobile: dropdown) -->
@@ -122,9 +136,9 @@ const fullTitle = `${title} — Recipes of India`;
     <footer class="mt-24 border-t border-[#ebebeb] bg-white">
       <div class="container-shell grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <a href="/" class="font-semibold text-[#171717]">Recipes of India</a>
+          <a href="/" class="font-semibold text-[#171717]">The Recipes of India</a>
           <p class="mt-3 max-w-xs text-sm leading-6 text-[#4d4d4d]">Authentic Indian recipes — by region, festival and diet. Cooked with love, explained clearly.</p>
-          <p class="mt-4 text-xs text-[#8f8f8f]">© 2026 Recipes of India</p>
+          <p class="mt-4 text-xs text-[#8f8f8f]">© 2026 The Recipes of India</p>
         </div>
         <div>
           <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-[#8f8f8f]">Discover</p>

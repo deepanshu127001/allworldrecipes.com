@@ -52,7 +52,6 @@ const classicRecipes: Recipe[] = [
     image: "https://images.unsplash.com/photo-1631292784640-2b24be784d5d?auto=format&fit=crop&w=1200&q=85",
     equipment: ["kadai", "blender"],
     festivals: ["diwali"],
-    rating: { average: 4.8, count: 1247 },
     ingredients: [
       { name: "Paneer", quantity: 400, unit: "g" },
       { name: "Tomatoes", quantity: 500, unit: "g" },
@@ -100,7 +99,6 @@ const classicRecipes: Recipe[] = [
     image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=85",
     equipment: ["kadai", "blender"],
     festivals: ["diwali", "lohri"],
-    rating: { average: 4.9, count: 2103 },
     ingredients: [
       { name: "Chicken thighs (boneless)", quantity: 700, unit: "g" },
       { name: "Yogurt", quantity: 150, unit: "g" },
@@ -147,7 +145,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=85",
     equipment: ["pressure-cooker"],
-    rating: { average: 4.7, count: 892 },
     ingredients: [
       { name: "Yellow toor dal (split pigeon peas)", quantity: 300, unit: "g" },
       { name: "Tomato", quantity: 2, unit: "whole" },
@@ -191,7 +188,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1631292784640-2b24be784d5d?auto=format&fit=crop&w=1200&q=85",
     equipment: ["blender", "kadai"],
-    rating: { average: 4.6, count: 741 },
     ingredients: [
       { name: "Paneer", quantity: 400, unit: "g" },
       { name: "Fresh spinach (palak)", quantity: 500, unit: "g" },
@@ -235,7 +231,6 @@ const classicRecipes: Recipe[] = [
     image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=1200&q=85",
     equipment: ["pressure-cooker", "kadai"],
     festivals: ["eid", "diwali"],
-    rating: { average: 4.9, count: 1856 },
     ingredients: [
       { name: "Chicken (bone-in)", quantity: 1000, unit: "g" },
       { name: "Basmati rice", quantity: 500, unit: "g" },
@@ -281,7 +276,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1200&q=85",
     equipment: ["tawa"],
-    rating: { average: 4.7, count: 1023 },
     ingredients: [
       { name: "Ready-made dosa batter (or soak 2:1 rice:urad dal overnight)", quantity: 500, unit: "ml" },
       { name: "Potatoes", quantity: 600, unit: "g" },
@@ -326,7 +320,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=85",
     equipment: ["steamer", "pressure-cooker"],
-    rating: { average: 4.5, count: 673 },
     ingredients: [
       { name: "Ready-made idli batter", quantity: 500, unit: "ml" },
       { name: "Toor dal", quantity: 200, unit: "g" },
@@ -370,7 +363,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=85",
     equipment: ["pressure-cooker", "kadai"],
-    rating: { average: 4.6, count: 834 },
     ingredients: [
       { name: "Cooked or canned kabuli chickpeas", quantity: 500, unit: "g" },
       { name: "Onions", quantity: 2, unit: "whole" },
@@ -413,7 +405,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=1200&q=85",
     equipment: ["kadai"],
-    rating: { average: 4.3, count: 512 },
     ingredients: [
       { name: "Cauliflower", quantity: 700, unit: "g" },
       { name: "Potatoes", quantity: 400, unit: "g" },
@@ -456,7 +447,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=85",
     equipment: ["kadai"],
-    rating: { average: 4.4, count: 603 },
     ingredients: [
       { name: "Paneer", quantity: 350, unit: "g" },
       { name: "Green peas (fresh or frozen)", quantity: 300, unit: "g" },
@@ -497,7 +487,6 @@ const classicRecipes: Recipe[] = [
     image: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=1200&q=85",
     equipment: ["kadai"],
     festivals: ["diwali", "holi"],
-    rating: { average: 4.7, count: 967 },
     ingredients: [
       { name: "All-purpose flour (maida)", quantity: 300, unit: "g" },
       { name: "Ajwain (carom seeds)", quantity: 1, unit: "tsp" },
@@ -539,7 +528,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=1200&q=85",
     equipment: ["oven"],
-    rating: { average: 4.8, count: 1134 },
     ingredients: [
       { name: "Chicken legs or thighs", quantity: 800, unit: "g" },
       { name: "Greek yogurt", quantity: 300, unit: "g" },
@@ -583,7 +571,6 @@ const classicRecipes: Recipe[] = [
     servings: 4,
     image: "https://images.unsplash.com/photo-1596560548464-f010549b84d7?auto=format&fit=crop&w=1200&q=85",
     equipment: [],
-    rating: { average: 4.5, count: 418 },
     ingredients: [
       { name: "Basmati rice", quantity: 300, unit: "g" },
       { name: "Cumin seeds (jeera)", quantity: 2, unit: "tsp" },
@@ -625,7 +612,6 @@ const classicRecipes: Recipe[] = [
     image: "https://images.unsplash.com/photo-1626776876729-bab4369a5a5a?auto=format&fit=crop&w=1200&q=85",
     equipment: ["tawa", "kadai"],
     festivals: ["holi"],
-    rating: { average: 4.8, count: 1489 },
     ingredients: [
       { name: "Potatoes", quantity: 400, unit: "g" },
       { name: "Mixed vegetables (peas, cauliflower, capsicum, carrot)", quantity: 400, unit: "g" },
@@ -671,7 +657,6 @@ const classicRecipes: Recipe[] = [
     image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85",
     equipment: ["kadai"],
     festivals: ["diwali", "eid", "holi", "janmashtami"],
-    rating: { average: 4.9, count: 1623 },
     ingredients: [
       { name: "Milk powder (full-fat)", quantity: 200, unit: "g" },
       { name: "All-purpose flour (maida)", quantity: 50, unit: "g" },

@@ -1,0 +1,67 @@
+---
+import { renderStepVisual, type StepVisual } from "../utils/stepScenes";
+
+interface Props { visual: StepVisual; index: number }
+const { visual, index } = Astro.props;
+---
+<figure class="step-visual print:hidden" data-step-visual={index}>
+  <svg viewBox="0 0 320 200" role="img" aria-label={`Animation: ${visual.caption}`} data-poster={visual.poster} set:html={renderStepVisual(visual)} />
+  <figcaption class="mt-2 text-xs leading-5 text-[#8f8f8f]">{visual.caption}</figcaption>
+</figure>
+
+<script>
+  const KEY = "stepAnimations";
+  const toggle = document.querySelector<HTMLButtonElement>("#toggle-animations");
+  const cookVisual = document.querySelector<HTMLElement>("#cook-visual");
+  const saved = localStorage.getItem(KEY);
+  let playing = saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const visible = new Set<SVGSVGElement>();
+
+  const allSvgs = () => document.querySelectorAll<SVGSVGElement>(".step-visual svg");
+  const isActive = (svg: SVGSVGElement) => playing && (visible.has(svg) || !!cookVisual?.contains(svg));
+  const sync = (svg: SVGSVGElement) => (isActive(svg) ? svg.unpauseAnimations() : svg.pauseAnimations());
+  /** Freeze on the frame that best explains the step, not on an empty pan */
+  const showPoster = (svg: SVGSVGElement) => svg.setCurrentTime(Number(svg.dataset.poster));
+
+  // Only animate what is on screen
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const svg = entry.target as SVGSVGElement;
+      if (entry.isIntersecting) visible.add(svg);
+      else visible.delete(svg);
+      sync(svg);
+    }
+  }, { threshold: 0.25 });
+
+  const updateToggle = () => {
+    if (toggle) toggle.textContent = playing ? "Pause animations" : "Play animations";
+  };
+
+  allSvgs().forEach((svg) => {
+    sync(svg);
+    if (!playing) showPoster(svg);
+    observer.observe(svg);
+  });
+  updateToggle();
+
+  toggle?.addEventListener("click", () => {
+    playing = !playing;
+    localStorage.setItem(KEY, playing ? "on" : "off");
+    allSvgs().forEach(sync);
+    updateToggle();
+  });
+
+  // Cook mode shows a larger copy of the current step, restarted from the beginning
+  document.addEventListener("cook-step", (event) => {
+    const source = document.querySelector(`[data-step-visual="${(event as CustomEvent<number>).detail}"]`);
+    if (!cookVisual || !source) return;
+    const copy = source.cloneNode(true) as HTMLElement;
+    copy.removeAttribute("data-step-visual");
+    cookVisual.replaceChildren(copy);
+    const svg = copy.querySelector("svg")!;
+    if (playing) svg.setCurrentTime(0);
+    else showPoster(svg);
+    sync(svg);
+  });
+  document.querySelector("#cooking-dialog")?.addEventListener("close", () => cookVisual?.replaceChildren());
+</script>

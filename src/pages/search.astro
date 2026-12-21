@@ -4,7 +4,7 @@ import RecipeCard from "../components/RecipeCard.astro";
 import { recipes, indianRegions } from "../data/recipes";
 const q = Astro.url.searchParams.get("q")?.trim() ?? "";
 ---
-<Layout
+<Layout noindex
   title={q ? `Search: ${q}` : "Search Recipes"}
   description="Search Indian recipes by name, ingredient, region or diet."
 >

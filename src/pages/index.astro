@@ -8,21 +8,21 @@ const featured = bySlug(["butter-chicken", "chicken-tikka-masala", "chicken-biry
 const quickRecipes = recipes.filter(r => r.prepMinutes + r.cookMinutes <= 30).slice(0, 4);
 const vegRecipes = recipes.filter(r => r.diet.includes("veg") || r.diet.includes("vegan")).slice(0, 3);
 
-const siteEntity = { "@type": "Organization", name: "Recipes of India", url: "https://recipesofindia.com" };
+const siteEntity = { "@type": "Organization", name: "The Recipes of India", url: "https://therecipesofindia.com" };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://recipesofindia.com/#website",
-  name: "Recipes of India",
-  url: "https://recipesofindia.com",
+  "@id": "https://therecipesofindia.com/#website",
+  name: "The Recipes of India",
+  url: "https://therecipesofindia.com",
   description: "Authentic Indian recipes — easy vegetarian, vegan, chicken and dinner ideas organized by region and diet.",
   publisher: siteEntity,
   potentialAction: {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: "https://recipesofindia.com/search?q={search_term_string}",
+      urlTemplate: "https://therecipesofindia.com/search?q={search_term_string}",
     },
     "query-input": "required name=search_term_string",
   },
@@ -31,12 +31,12 @@ const websiteSchema = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://recipesofindia.com/#organization",
-  name: "Recipes of India",
-  url: "https://recipesofindia.com",
+  "@id": "https://therecipesofindia.com/#organization",
+  name: "The Recipes of India",
+  url: "https://therecipesofindia.com",
   logo: {
     "@type": "ImageObject",
-    url: "https://recipesofindia.com/og-default.jpg",
+    url: "https://therecipesofindia.com/og-default.jpg",
     width: 1200,
     height: 630,
   },
@@ -52,7 +52,7 @@ const orgSchema = {
   <section class="border-b border-[#ebebeb]">
     <div class="container-shell grid min-h-[600px] items-center gap-10 py-16 lg:grid-cols-[1.1fr_.9fr]">
       <div>
-        <p class="eyebrow mb-5">recipesofindia.com</p>
+        <p class="eyebrow mb-5">therecipesofindia.com</p>
         <h1 class="max-w-[640px] text-[48px] font-semibold leading-[52px] tracking-[-0.055em] sm:text-[72px] sm:leading-[74px]">
           Cook India,<br/>at home.
         </h1>
@@ -239,7 +239,7 @@ const orgSchema = {
       <p class="eyebrow">The collection</p>
       <h2 class="mt-3 text-[32px] font-semibold leading-10 tracking-[-0.04em]">Indian Recipes for Every Cook, Every Day</h2>
       <p class="mt-4 max-w-3xl text-base leading-7 text-[#4d4d4d]">
-        Whether you're a complete beginner making your first curry or an experienced cook working through India's regional specialities, Recipes of India is built for you. The collection covers every style of authentic Indian cooking: easy vegetarian Indian recipes for weeknights, creamy chicken curries for the weekend, vegan Indian recipes that need no compromise on flavour, and healthy Indian recipes built on a foundation of lentils, spices and vegetables. Every recipe is regionally placed, spice-rated from 1 to 5 chillies, and written to work in a home kitchen anywhere in the world — with ingredient substitutions, Hindi names, and a step-by-step cook mode.
+        Whether you're a complete beginner making your first curry or an experienced cook working through India's regional specialities, The Recipes of India is built for you. The collection covers every style of authentic Indian cooking: easy vegetarian Indian recipes for weeknights, creamy chicken curries for the weekend, vegan Indian recipes that need no compromise on flavour, and healthy Indian recipes built on a foundation of lentils, spices and vegetables. Every recipe is regionally placed, spice-rated from 1 to 5 chillies, and written to work in a home kitchen anywhere in the world — with ingredient substitutions, Hindi names, and a step-by-step cook mode.
       </p>
 
       <!-- Category quick links -->
