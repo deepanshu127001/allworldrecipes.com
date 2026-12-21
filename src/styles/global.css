@@ -245,3 +245,73 @@ html[data-theme="dark"] .log-info    { background: #0f172a; color: #93c5fd; bord
 html[data-theme="dark"] .step-visual svg { background: #3b3026; }
 /* Cook mode already shows the full instruction below the animation */
 #cook-visual figcaption { display: none; }
+
+/* ─── Logo badge: tricolour "TRI" ─── */
+.tri-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  isolation: isolate;
+}
+/* Rotating tricolour ring (saffron · white · green) */
+.tri-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    #FF9933 0deg 120deg,
+    #ffffff 120deg 240deg,
+    #1FA34A 240deg 360deg
+  );
+  animation: tri-spin 10s linear infinite;
+}
+.tri-badge__inner {
+  display: grid;
+  grid-auto-flow: column;
+  place-items: center;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border-radius: 9999px;
+  background: #171717;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  padding-inline: 0.3rem;
+}
+.tri-l { display: inline-block; animation: tri-rise 0.6s cubic-bezier(.2,.8,.2,1) both; }
+.tri-l--saffron { color: #FF9933; animation-delay: 0.05s; }
+.tri-l--white   { color: #ffffff; animation-delay: 0.15s; }
+.tri-l--green   { color: #2DBE5C; animation-delay: 0.25s; }
+
+/* Hover / focus: ring speeds up, letters wave like a flag */
+a:hover > .tri-badge::before,
+a:focus-visible > .tri-badge::before { animation-duration: 2.5s; }
+a:hover > .tri-badge .tri-l,
+a:focus-visible > .tri-badge .tri-l { animation: tri-wave 0.9s ease-in-out; }
+a:hover > .tri-badge .tri-l--white,
+a:focus-visible > .tri-badge .tri-l--white { animation-delay: 0.08s; }
+a:hover > .tri-badge .tri-l--green,
+a:focus-visible > .tri-badge .tri-l--green { animation-delay: 0.16s; }
+
+@keyframes tri-spin { to { transform: rotate(360deg); } }
+@keyframes tri-rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes tri-wave {
+  0%, 100% { transform: translateY(0); }
+  30%      { transform: translateY(-2px); }
+  60%      { transform: translateY(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tri-badge::before,
+  .tri-l { animation: none !important; }
+}
